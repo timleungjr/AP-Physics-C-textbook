@@ -1323,17 +1323,17 @@ direction:
 
 
 \begin{example}[Stacked Boxes Circular Motion]
-  Mass $m_1$ (\SI{2.0}{\kilo\gram}) sits atop mass $m_2$
-  (\SI{5.0}{\kilo\gram}), which rests on a frictionless table, as shown below.
+  Mass $m_1$ (\SI{3.0}{\kilo\gram}) sits atop mass $m_2$
+  (\SI{6.0}{\kilo\gram}), which rests on a frictionless table, as shown below.
   \begin{center}
     \vspace{-.1in}
     \begin{tikzpicture}[scale=1.2]
-      \draw[brown,ultra thick] (2,.5)--(4,.5) node[midway,above,black]{$\ell$};
-      \draw[line width=3] (2,0)--(2,1);
-      \draw[thick,fill=gray!70] (4,0) rectangle +(1,1) node[midway]{$m_2$};
-      \draw[thick,fill=gray!40] (4,1) rectangle +(.7,.7) node[midway]{$m_1$};
-      \draw[very thick] (1,0)--(7,0);
-      \draw[<-,thick] (4.72,1.02) to[out=25,in=270] (5,2) node[above]{$\mu_s$};
+      \draw[brown,ultra thick] (2,.5)--+(3,0) node[midway,above,black]{$\ell$};
+      \draw[line width=3] (5,0)--+(0,1);
+      \draw[thick,fill=gray!70] (1,0) rectangle +(1,1) node[midway]{$m_2$};
+      \draw[thick,fill=gray!40] (1,1) rectangle +(1,.7) node[midway]{$m_1$};
+      \draw[very thick] (0,0)--(7,0);
+      \draw[<-,thick] (.98,1) to[out=180,in=270] (0,1.7) node[above]{$\mu_s$};
     \end{tikzpicture}
   \end{center}
   \vspace{-.1in}The coefficient of static friction between the two masses is
@@ -1341,11 +1341,6 @@ direction:
   both masses are swung around without slipping in a horizontal circle.
   Calculate:
   \begin{enumerate}[label=(\alph*),itemsep=4pt]
-%  \item On the dots below, draw and label all the forces (not components) that
-%    act on the masses. Forces should be drawn as arrows originating at, and
-%    pointing away from, the dots that represent the masses. (Hint: There are
-%    normal force at all contacts between the masses and the table.)
-
   \item The maximum centripetal acceleration of the masses.
   \item The maximum speed of the masses.
   \item The tension in the string when the masses are moving at maximum speed.
@@ -1373,5 +1368,33 @@ direction:
       \draw (0,0)--(-1.25,0) node[below]{$\bm F_\text{ten}$};
     \end{tikzpicture}
   \end{center}
-
+  Just as the previous problem, the reason that the $m_1$ can accelerate is
+  because of the static friction between $m_1$ and $m_2$. Without it, $m_1$ will
+  just slide off $m_2$ while $m_2$ goes into circular motion. Therefore, the
+  centripetal force that causes circular motion is static friction:
+  \begin{displaymath}
+    F_c=m_1a_c\quad\to\quad F_\text{fric}=ma_c
+  \end{displaymath}
+  When centripetal acceleration is at maximum, static friction must also be at
+  its maximum value as well. Using Eq.~2.whatever, we find that
+  \begin{displaymath}
+    \max F_\text{fric}=m_1a_\text{max}\quad\to\quad \mu_sm_1g=m_1a_\text{max}
+  \end{displaymath}
+  Cancelling the mass term $m_1$ leads us to the maximum centripetal
+  acceleration that does not depend on the top mass:
+  \begin{displaymath}
+    a_\text{max}=\mu_sg=\boxed{\SI{2.94}{\metre\per\second}}
+  \end{displaymath}
+  The maximum speed is therefore:
+  \begin{displaymath}
+    a_\text{max}=\frac{v_\text{max}^2}r\quad\to\quad
+    v_\text{max}=\sqrt{a_\text{max}r}=\sqrt{\mu_sgr}=
+    \boxed{\SI{3.83}{\metre\per\second}}
+  \end{displaymath}
+  Now we consider both blocks as a single object, and the tension force is
+  responsible as the centripetal force for the whole system:
+  \begin{equation}
+    F_c=(m_1+m_2)a_c\quad\to\quad
+    F_\text{ten}=(m_1+m_2)a_\text{max}=\mu_s(m_1+m_2)g=\boxed{\SI{26.5}\newton}
+  \end{equation}
 \end{example}
