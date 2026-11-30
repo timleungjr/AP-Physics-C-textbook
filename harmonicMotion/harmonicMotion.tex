@@ -4,12 +4,7 @@
 
 In Chapter~\ref{chapter:energy}, we examined several oscillatory systems using
 conservation of energy, including the horizontal and vertical spring-mass
-systems, and the pendulum system, which are shown in
-Figure~\ref{fig:shm-systems}. We noted that when there is no friction, drag, or
-other damping forces, we have an isolated system where the total mechanical
-energy is constant. Using energy conservation approach allows us to solve
-motion problems of these systems quickly, but it is also clear that energy
-conservation does not tell us \emph{why} or \emph{how} the systems oscillate.
+systems, and the pendulum system, which are shown in Fig.~\ref{fig:shm-systems}.
 \begin{figure}[ht]
   \centering
   \begin{subfigure}{.3\textwidth}
@@ -55,13 +50,20 @@ conservation does not tell us \emph{why} or \emph{how} the systems oscillate.
   \caption{Common examples of harmonic oscillators}
   \label{fig:shm-systems}
 \end{figure}
+We noted that when there is no friction, drag, or other damping forces, we have
+an isolated system where the total mechanical energy is constant. Using energy
+conservation approach allows us to solve some motion problems of these systems
+quickly, but it is also clear that energy conservation alone does not tell us
+\emph{why} or \emph{how} the systems oscillate.
 
-To get the full picture of the motion of these systems, we must instead return
-to the dynamics (i.e.\ using free-body diagrams and second law of motion) of
-these systems, and then solving for the kinematic properties: position $x(t)$,
-velocity $v(t)$ and acceleration $a(t)$ as functions of time. Such a system is
-called a \textbf{harmonic oscillator}, and the resulting oscillatory motion is
-called a \textbf{harmonic motion}.
+To get a more complete picture of the motion of these systems, we must instead
+return to the dynamics (i.e.\ drawing free-body diagrams and applying second
+law of motion) of these systems, and then solving for the kinematic
+quantities: position $x(t)$, velocity $v(t)$ and acceleration $a(t)$ as
+functions of time.
+
+The systems decribed here are called a \textbf{harmonic oscillator}, and the
+resulting oscillatory motion is called a \textbf{harmonic motion}.
 
 
 \section{Horizontal Spring-Mass System}
@@ -70,10 +72,10 @@ In an ideal horizontal-spring mass system, we consider a mass that rests on a
 horizontal surface. The mass is connected horizontally to an ideal spring that
 obeys Hooke's law perfectly, and is free to move horizontally without friction,
 drag, or other damping forces. Three forces act on the mass: gravitational
-force $\bm F_\text{grav}=m\bm g$, normal force $\bm F_\text{norm}$,
-%at the interface between the mass and the surface,
-and spring force $\bm F_\text{elas}$ from the stretched/compressed spring.
-The free body diagram is shown in Figure~\ref{fig:horizontal-spring-mass1}.
+force $\bm F_\text{grav}=m\bm g$ acting at the centre of mass, normal force
+$\bm F_\text{norm}$ at the interface between the mass and the surface, and
+spring force $\bm F_\text{elas}$ from the stretched/compressed spring. The free
+body diagram for the system is shown in Fig.~\ref{fig:horizontal-spring-mass1}.
 \begin{figure}[bt]
   \centering
   \begin{tikzpicture}
@@ -97,11 +99,11 @@ The free body diagram is shown in Figure~\ref{fig:horizontal-spring-mass1}.
 \end{figure}
 
 Since there is no vertical motion, $\sum\bm F_\text{vertical}=0$,
-$\bm F_\text{grav}$ and $\bm F_\text{norm}$ cancel out. Net force is due only to
-spring force $\bm F_\text{elas}=-k\bm x$ along the horizontal direction. This is
-true regardless of whether the spring is in compression or in extension,
-although it is obvious that the spring in
-Figure~\ref{fig:horizontal-spring-mass1} is in extension. The spring force
+$\bm F_\text{grav}$ and $\bm F_\text{norm}$ cancel out. Net force on the mass is
+due only to spring force $\bm F_\text{elas}=-k\bm x$ along the horizontal
+direction. This is true regardless of whether the spring is in compression or
+in extension, although it is obvious that the spring in
+Fig.~\ref{fig:horizontal-spring-mass1} is in extension. The spring force
 $\bm F_\text{elas}$ is called a \emph{restoring force} because is always points
 towards the equilibrium position.
 
@@ -119,28 +121,30 @@ In many math textbooks, Eq.~\ref{eq:ode0} is often written in standard form:
   \label{eq:ode1}
 \end{important-equation}
 Eq.~\ref{eq:ode1} is a standard problem in calculus. If you are unfamiliar with
-equations in your calculus courses, we are solving for the position as a
+differential equations in your calculus courses, we are solving for the
+position as a
 function of time, i.e.\ $x(t)$. When we compare the left- and right-hand side
 of Eq.~\ref{eq:ode0}, we conclude that $x(t)$ must be a function with a second
 time derivative $\ddot x(t)$ that \emph{looks like} $x(t)$, but with a negative
-sign, and some parameters that relate to the spring constant $k$ and mass $m$.
+sign, and some parameters relating to the spring constant $k$ and mass $m$.
 Only two functions satisfy this requirement: the sinusoidal functions
-$\sin(t)$ and $\cos(t)$. Therefore, we can conclude that the motion along the
-horizontal direction must be \emph{periodic} in time, and we can start with a
-general form of the solution:
+$\sin(t)$ and $\cos(t)$. We conclude that the motion along the horizontal
+direction must be \emph{periodic} in time.
+
+We can start with a general form of the solution:
 \begin{important-equation}
   \quad x(t)=A\cos(\omega t+\theta_0)
   \label{eq:gen-form}
 \end{important-equation}
-where $A$ is the amplitude of the oscillation, $\omega$ is the angular
-frequency of the motion, called the \textbf{natural frequency}, and $\theta_0$
-is a phase constant based on initial condition. For the remainder of the
-analysis, we will primarily use the cosine function for simplicity. Motion in
-the form of Eq.~\ref{eq:gen-form} is called the \textbf{simple harmonic motion}
-(\textbf{SHM}), and the spring-mass system is called a
-\textbf{simple harmonic oscillator}. We still have to relate $\omega$ to the
-mass and spring terms in the original differential equation in
-Eq.~\ref{eq:ode1}.
+where $A$ is the amplitude of the oscillation (i.e.\ maximum deflection from
+equilibrium), $\omega$ is the angular frequency of the motion, called the
+\textbf{natural frequency}, and $\theta_0$ is a phase constant based on initial
+condition. For the remainder of the analysis, we will primarily use the cosine
+function for simplicity. Motion in the form of Eq.~\ref{eq:gen-form} is called
+the \textbf{simple harmonic motion} (\textbf{SHM}), and the spring-mass system
+is called a \textbf{simple harmonic oscillator}. At this time, we still have to
+relate $\omega$ to the mass and spring terms in the original differential
+equation in Eq.~\ref{eq:ode1}.
 \begin{remark}
   A simple harmonic motion is also known as an \textbf{oscillatory motion},
   \textbf{oscillation}, \textbf{vibration}.
@@ -148,30 +152,27 @@ Eq.~\ref{eq:ode1}.
   %(without friction or drag or damping forces) as well as the simple-pendulum
   %system with small-angle deflection are all periodic.
   It should be noted that while SHM is a periodic motion, not all periodic
-  motions are harmonic. For example, uniform circular motion is periodic, but
+  motions are harmonic. For example, uniform circular motions are periodic, but
   not an SHM.  To ``qualify'' a motion to be a simple harmonic motion, there
-  must be a restoring in the form of Hooke's law:
-  \begin{equation*}
-    F_\text{restoring}=-kx
-  \end{equation*}
+  must be a restoring in the form of Hooke's law: $F_\text{restoring}=-kx$
 \end{remark}
 Taking the time derivative of $x(t)$ (Eq.~\ref{eq:gen-form}) give us the
 velocity $v(t)$ of the mass:
 \begin{important-equation}
   v(t)=\dot x(t)=-A\omega\sin(\omega t+\theta_0)
 \end{important-equation}
-And the second derivative of $x(t)$ gives us the acceleration $a(t)$. When we
-compare Eq.~\ref{eq:shm-acceleration} with Eq.~\ref{eq:gen-form}, we can
-quickly note that acceleration is related to position $x(t)$ by a constant
-$-\omega^2$:
+And the second derivative of $x(t)$ gives us the acceleration $a(t)$.
 \begin{important-equation}
-  a(t)=\ddot x(t)=-A\omega^2\cos(\omega t+\theta_0)=-\omega^2x(t)
+  a(t)=\ddot x(t)=-A\omega^2\cos(\omega t+\theta_0)
   \label{eq:shm-acceleration}
 \end{important-equation}
-%\begin{equation}
-%  a(t)=-\omega^2x(t)
-%  %\label{eq:shm-acceleration}
-%\end{equation}
+When we compare Eq.~\ref{eq:shm-acceleration} with Eq.~\ref{eq:gen-form}, we
+can quickly note that acceleration is related to position $x(t)$ by a constant
+$-\omega^2$:
+\begin{important-equation}
+  a(t)=-\omega^2x(t)
+  %\label{eq:shm-acceleration}
+\end{important-equation}
 Substituting expressions of $x(t)$ and $a(t)$ back into Eq.~\ref{eq:ode1}, we
 find that the differential equation is satisfied if the natural frequency
 $\omega$ is related to the spring constant $k$ and mass $m$ by:
@@ -216,9 +217,9 @@ $\omega$ is related to the spring constant $k$ and mass $m$ by:
 functions can be solutions to Eq.~\ref{eq:ode1}, so choosing the ``best''
 function is down to the initial condition (i.e.\ when motion begins at $t=0$).
 In general, we prefer a function such that we don't need a phase constant
-$\theta_0$. If oscillation begins at amplitude $x=A$, shown in
-Figure~\ref{fig:start-from-A}, the cosine function is preferred. If the spring
-is initially compressed to $x=-A$, we can use the negative cosine function
+$\theta_0$. If oscillation begins at amplitude $x_0=A$, shown in
+Fig.~\ref{fig:start-from-A}, the cosine function is preferred. If the spring
+is initially compressed to $x_0=-A$, we can use the negative cosine function
 instead.
 \begin{figure}[ht]
   \centering
@@ -232,7 +233,7 @@ instead.
       \fill[pattern=north east lines] (5.5,.5)--(5.5,.3)--(-.2,.3)
       --(-0.2,1.5)--(0,1.5)--(0,.5)--cycle;
       \draw[very thick] (0,1.5)--(0,.5)--(5.5,.5);
-      \draw[vectors] (2.5,1.65)--(4,1.65) node[midway,above]{$x=+A$};
+      \draw[vectors] (2.5,1.65)--(4,1.65) node[midway,above]{$x_0=+A$};
       \draw[dashed,thick] (2.5,.2)--(2.5,2) node[above=0]{equilibrium};
     \end{tikzpicture}
     \caption{Motion starting at amplitude}
@@ -248,7 +249,7 @@ instead.
       \fill[pattern=north east lines] (5.5,.5)--(5.5,.3)--(-.2,.3)
       --(-0.2,1.5)--(0,1.5)--(0,.5)--cycle;
       \draw[very thick] (0,1.5)--(0,.5)--(5.5,.5);
-      \draw[vectors] (3,1)--+(1,0) node[right]{$v=v_\text{max}$};
+      \draw[vectors] (3,1)--+(1,0) node[right]{$v_0=v_\text{max}$};
       \draw[dashed,thick] (2.5,.2)--+(0,1.8) node[above=0]{equilibrium};
     \end{tikzpicture}
     \caption{Motion starting at equilibrium}
@@ -257,9 +258,9 @@ instead.
 \end{figure}  
 
 Conversely, if the mass is given a ``tap'' in the ($+$) direction at $t=0$ to
-give it an initial velocity of $v(0)=v_\text{max}$, then the sine function is
-preferred, as shown in Figure~\ref{fig:start-from-0}. In this case, the
-oscillator has an initial position of $x(0)=0$. For sine function, we would use
+give it an initial velocity of $v_0=v_\text{max}$, then the sine function is
+preferred, as shown in Fig.~\ref{fig:start-from-0}. In this case, the
+oscillator has an initial position of $x_0=0$. For sine function, we would use
 the following functions of time for the mass's position, velocity and
 acceleration:
 \begin{align*}
@@ -270,11 +271,11 @@ acceleration:
 Mathematically, the two functions only differ by a phase constant of
 $\frac{\pi}2$. In practice, however, we must remember that it is entirely
 possible that a simple harmonic oscillator can have initial conditions where
-$x(0)\neq 0$ and $v(0)\neq 0$.
+$x_0\neq 0$ and $v_0\neq 0$.
 
 Since simple harmonic motion is strictly periodic, the frequency ($f$)---the
 number of oscillations per second, measured in \emph{hertz} (\si\hertz)---is
-is related to the angular frequency $\omega$ by at factor of $2\pi$:
+related to the angular frequency $\omega$ by at factor of $2\pi$:
 \begin{important-equation}
   f=\frac\omega{2\pi}=\frac1{2\pi}\sqrt{\frac km}
 \end{important-equation}
@@ -283,8 +284,8 @@ may refer to either $\omega$ or $f$. Usually it is easy to know from the
 context of the discussion.
 
 The period $T$---the time required for one cycle of the oscillation, measured
-in seconds---is the reciprocal of the frequency, similar to uniform circular
-motion:
+in \emph{seconds} (s)---is the reciprocal of the frequency, similar to uniform
+circular motion:
 \begin{important-equation}
   T=\frac1f=2\pi\sqrt{\frac mk}
 \end{important-equation}
@@ -341,10 +342,11 @@ independent of amplitude $A$.
   circular motion onto either axis. The ``radius'' of that circular motion is
   the amplitude $A$ of the simple harmonic motion. 
   \begin{center}
-    \begin{tikzpicture}[scale=.6]
+    \vspace{-.1in}
+    \begin{tikzpicture}[scale=.8]
       \draw[axes] (-3,0)--(3,0) node[right]{$x$};
       \draw[axes] (0,-3)--(0,3) node[above]{$y$};
-      \draw[dotted] circle (2.5);
+      \draw[lightgray] circle (2.5);
       \begin{scope}[rotate=50]
         \draw[vector] (0,0)--(2.45,0) node[midway,above]{$\bm r$};
         \draw[mass] (2.5,0) circle (.1);
@@ -352,6 +354,7 @@ independent of amplitude $A$.
       \end{scope}
       \draw[axes] (1.5,0) arc (0:50:1.5) node[pos=.55,right]{$\theta(t)$};
       \draw[vector] (0,0)--({2.5*cos(50)},0) node[midway,below]{$x(t)$};
+      \draw[vector] (0,0)--(0,{2.5*sin(50)}) node[midway,left]{$y(t)$};
       \draw[dashed] ({2.5*cos(50)},0)--({2.5*cos(50)},{2.5*sin(50)});
     \end{tikzpicture}
   \end{center}   
@@ -391,7 +394,7 @@ independent of amplitude $A$.
 
 
 \subsection{Energies of a Simple Harmonic Oscillator}
-We can plot the functions over time, as shown in Figure~\ref{fig:total-energy}.
+We can plot the functions over time, as shown in Fig.~\ref{fig:total-energy}.
 As the mass oscillates, the kinetic energy of the mass is
 \begin{equation}
   K=\frac12mv^2=\frac12m\left[-A\omega\sin(\omega t)\right]^2
@@ -456,14 +459,14 @@ elastic potential energies, is not surprisingly:
 
 \section{Vertical Spring-Mass System}
 
-In a vertical spring-mass system, shown in
-Figure~\ref{fig:vertical-spring-mass}, a mass is suspended vertically from a
-fixed point by an ideal spring. Again, we assume that there is no friction, no
-drag or other damping forces in the system. The difference between a horizontal
-and vertical system is that, here, we must also consider the gravitational force
-$\bm F_\text{grav}=m\bm g$ which acts along the direction of motion. The
-presence of gravity shifts the equilibrium position downwards by a distance $B$
-from the unstretched length of the spring.
+In a vertical spring-mass system, shown in Fig.~\ref{fig:vertical-spring-mass},
+a mass is suspended vertically from a fixed point by an ideal spring. Again, we
+assume that there is no friction, no drag or other damping forces in the
+system. The difference between a horizontal and vertical system is that, here,
+we must also consider the gravitational force $\bm F_\text{grav}=m\bm g$ which
+acts along the direction of motion. The presence of gravity shifts the
+equilibrium position downwards by a distance $B$ from the unstretched length of
+the spring.
 \begin{figure}[ht]
   \centering
   \begin{tikzpicture}[scale=1.3]
@@ -605,7 +608,7 @@ spring-mass system:
 Simple pendulums also exhibit the same kind of oscillatory motion that we find
 in spring-mass systems. In the simplest case, two forces act on the mass:
 gravitational force $\bm F_\text{grav}$ and tension $\bm F_\text{ten}$, as shown
-in Figure~\ref{fig:pendulum1}.
+in Fig.~\ref{fig:pendulum1}.
 \begin{figure}[ht]
   \centering 
   \begin{tikzpicture}[scale=.95]
@@ -674,7 +677,7 @@ expansion. We can then use the \emph{small-angle approximation}, where:
 And Eq.~\ref{eq:real-pendulum-ode} reduces to the same form as the horizontal
 spring-mass system: % that we have studied in Eq.~\ref{eq:ode1}:
 \begin{equation}
-  -\frac g\ell\theta = \diff[2]{\theta}t
+  -\frac g\ell\theta\approx\diff[2]{\theta}t
 \end{equation}
 For small angles of deflection, the restoring force is approximately
 proportional to the angular displacement of the pendulum bob about the pivot,
@@ -691,7 +694,7 @@ valid---and $\varphi$ is a phase shift based on the initial condition of the
 pendulum. Again, whether the solution for $\theta(t)$ should be a cosine or a
 sine function depends on the initial condition. We want to express the motion
 without worrying about the phase constant, as shown in
-Figure~\ref{fig:pendulum-initial}.
+Fig.~\ref{fig:pendulum-initial}.
 \begin{figure}[ht]
   \centering
   \begin{subfigure}{.47\textwidth}
@@ -825,7 +828,7 @@ $\dot\theta(t)$ of the pendulum \emph{about the pivot}:
   %\quad\to\quad
   %v(t)=\ell\dot\theta(t)=-\ell\theta_\text{max}\omega\sin(\omega t)
 \end{important-equation}
-Note that the ``angular velocity'' $\dot\theta(t)$ is NOT the same as the
+Note that the ``angular velocity'' $\dot\theta(t)$ is \emph{not} the same as the
 ``natural frequency'' $\omega$ term for the pendulum, as we have seen in circlar
 motion, and for the spring-mass systems.  The meaning of $\omega$ is explained
 in the next section. When we multiply the angular velocity by the length of the
@@ -851,7 +854,7 @@ $a_t(t)$ is obtained by multiplying by the length of the pendulum $\ell$:
 The meaning of the ``angular frequency'' term $\omega$ for the simple pendulum
 is a bit more abstract than in the spring-mass case. Since we are using a
 small-angle approximation, we can ``project'' the pendulum's location onto the
-$x$-axis, as shown in Figure~\ref{fig:abstract-omega}.
+$x$-axis, as shown in Fig.~\ref{fig:abstract-omega}.
 \begin{figure}[ht]
   \centering
   \begin{tikzpicture}[scale=.9]
@@ -970,7 +973,7 @@ of \emph{that} circular motion.
 In reality, there are always friction, drag, or other damping forces present in
 spring-mass systems, taking energy away from the system. We can represent the
 energy dissipation in a horizontal spring-mass system schematically by the shock
-absorber, as shown in Figure~\ref{fig:damping1}. The shock absorber exerts a
+absorber, as shown in Fig.~\ref{fig:damping1}. The shock absorber exerts a
 ``damping force'' $\bm F_\text{damp}$ on the mass.
 \begin{figure}[ht]
   \centering
@@ -1056,8 +1059,8 @@ Unlike the simple harmonic oscillator, the motion of the damped oscillator is
 \emph{quasi}-periodic because the oscillation pattern is not perfectly
 repeated. The angular frequency\footnote{Because the motion is quasi-periodic,
 this frequency should be properly called a ``quasi-frequency''.} $\omega'$ for
-the damped oscillator is shifted from the undamped case $\omega$ based on the
-damping factor $b$:
+the damped oscillator is also shifted from the undamped case $\omega$ based on
+the damping factor $b$:
 \begin{important-equation}
   \omega'=\sqrt{\omega^2-\left(\frac b{2m}\right)^2}
   \quad\text{where}\quad
@@ -1105,16 +1108,16 @@ $\dot x(0)=0$), then Eq.~\ref{eq:critically-damped-solution} becomes:
 \end{equation*}
 The derivation of the solution and the corresponding coefficients are shown in
 details in Appendix~\ref{appendix:harmonic-motion}.
-\begin{remark}
-  The solution to the critically-damped motion in
-  Eq.~\ref{eq:critically-damped-solution} are really two linearly independent
-  solutions:
-  \begin{align*}
-    x_1(t) &= c_1e^{\lambda_ct} \\
-    x_2(t) &= c_2te^{\lambda_ct}
-  \end{align*}
-  We should not be surprised that both solutions are also orthogonal functions.
-\end{remark}
+%\begin{remark}
+%  The solution to the critically-damped motion in
+%  Eq.~\ref{eq:critically-damped-solution} are really two linearly independent
+%  solutions:
+%  \begin{align*}
+%    x_1(t) &= c_1e^{\lambda_ct} \\
+%    x_2(t) &= c_2te^{\lambda_ct}
+%  \end{align*}
+%  We should not be surprised that both solutions are also orthogonal functions.
+%\end{remark}
 A critically damped system returns to its equilibrium position in the shortest
 time with \emph{no} oscillation. Critical or near-critical damping is desired
 in many engineering designs (e.g.\ shock absorbers on car suspensions).
@@ -1123,9 +1126,9 @@ in many engineering designs (e.g.\ shock absorbers on car suspensions).
 
 \subsection{Over-damped System}
 
-When $b>b_c$, the motion of the mass is primarily driven by the damping force
-instead of the spring force. The system now becomes \textbf{over-damped}. In
-such a case, the solution Eq.~\ref{eq:ode2} is the linear combination of two
+When $b>\sqrt{4mk}$, the motion of the mass is primarily driven by the damping
+force instead of the spring force. The system now becomes \textbf{over-damped}.
+In such a case, the solution Eq.~\ref{eq:ode2} is the linear combination of two
 very slow exponential decay functions without oscillation:
 \begin{important-equation}
   x(t)=c_1e^{r_1t}+c_2e^{r_2t}
@@ -1144,7 +1147,7 @@ mass.
 %dominated by the damping force instead of the spring force, and the resulting
 %motion is a very slow exponential decay without oscillation.
 The effects of the damping constant on a harmonic oscillator is illustrated in
-the graph shown in Figure~\ref{fig:damping-effects}.
+the graph shown in Fig.~\ref{fig:damping-effects}.
 \begin{figure}[ht]
   \centering
   \begin{tikzpicture}
@@ -1197,7 +1200,6 @@ the graph shown in Figure~\ref{fig:damping-effects}.
   \caption{Effects of damping constant $b$ on an oscillator}
   \label{fig:damping-effects}
 \end{figure}
-
 This example is a hypothetical horizontal spring-mass system with a spring
 constant of $k=\SI{100}{\newton\per\metre}$ and a mass of $m=\SI1{\kilo\gram}$.
 For simplicity, we use an initial amplitude of $A_0=1$ (hence the graph is
@@ -1245,7 +1247,7 @@ exponentially with time:
 To keep a damped system going, energy must be added into the system. That means
 that positive external work must be done to the system. To ensure that this is
 the case, we subject the system to an external applied force
-$\bm F_\text{app}(t)$, shown in Figure~\ref{fig:driven1}, along the direction of
+$\bm F_\text{app}(t)$, shown in Fig.~\ref{fig:driven1}, along the direction of
 motion that is harmonic with time, with a driving frequency of
 $\omega_\text{ext}$:
 \begin{equation}
@@ -1326,16 +1328,14 @@ frequency of the simple harmonic oscillator $\omega$ (which is a constant for
 any specific system), and the driving frequency $\omega_\text{ext}$ of the
 forcing function:
 \begin{important-equation}
-  A=\frac F{\sqrt{m^2(\omega^2-\omega_\text{ext}^2)^2+b^2\omega_\text{ext}^2}}
+  A(\omega)=\frac F{
+    \sqrt{m^2(\omega^2-\omega_\text{ext}^2)^2+b^2\omega_\text{ext}^2}
+  }
   \label{eq:amplitude1}
 \end{important-equation}
 In other words, the amplitude of the driven oscillator is a function of the
-driving frequency, i.e.\ $A=A(\omega_\text{ext})$.
-%And the phase contant is given by:
-%\begin{equation}
-%  \tan\theta_0=\frac{b\omega_\ext{ext}}{m(\omega^2-\omega_a^2)}
-%\end{equation}
-Maximum amplitude $A=A_\text{max}$ occurs when $\diff A{\omega_\text{ext}}=0$,
+driving frequency, i.e.\ $A=A(\omega_\text{ext})$. Maximum amplitude
+$A=A_\text{max}$ occurs when $\diff A{\omega_\text{ext}}=0$,
 which is a bit difficult and messy to solve. Instead, we can accomplish the
 same goal by minimizing the  denominator in Eq.~\ref{eq:amplitude1}, i.e.\
 taking the derivative of the denominator only with respect to external
@@ -1352,7 +1352,7 @@ amplitude $A_\text{max}$ occurs when the driving frequency is
 \begin{important-equation}
   \omega_\text{ext}=\sqrt{\omega^2-\frac{b^2}{2m^2}}\approx\omega'
 \end{important-equation}
-Note that the terms inside the square root is \emph{not} the same as in
+Note that the terms inside the square root is \emph{not quite} the same as in
 Eq.~\ref{damping1}!
 %In other words, the driving frequency $\omega_a$ at
 %maximum amplitude occurs at a frequency that is very close to (albeit slightly
@@ -1361,7 +1361,7 @@ Eq.~\ref{damping1}!
 We can plot the amplitude response to different driving frequencies
 $\omega_\text{ext}$, i.e.\ plotting amplitude $A$ as functions of
 $\omega_\text{ext}$ for various damping factors, as shown in
-Figure~\ref{fig:amp-response}.
+Fig.~\ref{fig:amp-response}.
 \begin{figure}[ht]
   \centering
   \begin{tikzpicture}
@@ -1411,8 +1411,8 @@ its maximum amplitude for that driving frequency, the power delivered to the
 system by the forcing function will be equal to the power dissipated by the
 damping force(s).
 
-The phase constant $\theta$ in Eq.\ref{eq:gen-solution3} also depends on the
-driving frequency $\omega_\text{ext}$.
+The phase constant $\theta$ in Eq.~\ref{eq:gen-solution3} also depends on the
+driving frequency $\omega_\text{ext}$:
 \begin{important-equation}
   \tan\theta=\frac{b\omega_\text{ext}}{m(\omega^2-\omega_\text{ext}^2)}
   \label{eq:forced-oscillator-phase-shift}

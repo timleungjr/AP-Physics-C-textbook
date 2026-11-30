@@ -412,16 +412,17 @@ Chapter~\ref{chapter:gauss}.
 Suppose you could drill a hole through the Earth and then jump into it. How
 long would it take you to emerge on the other side of the Earth? To calculate
 this, we need to know how the gravitational force changes as you fall through
-Earth.
-
+Earth. As you fall through Earth, we can separate the part of Earth that is
+``above'' you, and the part that is ``below'' you, as shown in
+Figure~\ref{fig:above-and-below}.
 \begin{figure}[ht]
   \centering
   \begin{tikzpicture}[scale=.95]
-    \node at (0,0) {\pic{.32}{universalGravitation/earth-1200px}};
+    \node at (0,0) {\pic{.37}{universalGravitation/earth-1200px}};
     \draw (-.18,2.35)--(-.18,-2.35);
     \draw (.18,2.35)--(.18,-2.35);
     \fill[gray,opacity=.8] (-.18,2.35) rectangle (.18,-2.35);
-    \draw[very thick,fill=gray,opacity=.3] circle (2.35);
+    %\draw[very thick,fill=gray,opacity=.3] circle (2.35);
     \draw[dashed,very thick,fill=gray,opacity=.5] circle (1.1);
     \node at (0,1.3) {\pic{.018}{universalGravitation/falling-person}};
     \draw[axes] (3,1.7)--(.5,1.7) node[pos=0,right]{
@@ -433,14 +434,10 @@ Earth.
     towards the centre}
   \label{fig:above-and-below}
 \end{figure}
-
-As you fall through Earth, we can separate the part of Earth that is
-``above'' you, and the part that is ``below'' you, as shown in
-Figure~\ref{fig:above-and-below}. The part that is ``above'' you is like the
-spherical shell, and does not contribute to the gravitational field, and
-therefore does not exert any gravitational force, while the part that is
-``below'' you gets smaller as you fall towards the centre.
-
+The part that is ``above'' you is like the spherical shell, and does not
+contribute to the gravitational field, and therefore does not exert any
+gravitational force, while the part that is ``below'' you gets smaller as you
+fall towards the centre.
 
 Assuming that Earth's density is uniform, and neglecting air resistance and
 other factors, the value of $g$ as the person falls through Earth ($r<R$) is
@@ -524,13 +521,13 @@ of the hole. The period of such an orbit would be the same as oscillating
 traveller (Figure~\ref{fig:withsatellite}).
 \begin{figure}[ht]
   \centering
-  \begin{tikzpicture}[scale=.94]
-    \node at (0,0) {\pic{.32}{universalGravitation/earth-1200px}};
+  \begin{tikzpicture}[scale=.95]
+    \node at (0,0) {\pic{.37}{universalGravitation/earth-1200px}};
     \fill[gray!50,opacity=.5] (-.18,2.35) rectangle (.18,-2.35);
-    \draw circle (2.35);
-    \draw[dashed,very thick,lightgray] circle (2.55);
-    \foreach\theta in {5,50,95,140,185}{
-      \draw[vector,red,rotate=\theta] (0,2.55) arc(90:105:2.55);
+    %\draw circle (2.35);
+    \draw[dashed,thick,lightgray] circle (2.55);
+    \foreach \theta in {5,50,...,185}{
+      \draw[vector,red,rotate=\theta] (0,2.55) arc (90:105:2.55);
     }
     \node[rotate=-30] at (0,2.5) {
       \pic{.05}{universalGravitation/6856-small.png}};
@@ -572,10 +569,10 @@ Figure~\ref{fig:grav-field-lines}.
     \foreach \x in {0,20,...,359}{
       \begin{scope}[red,very thick,rotate=\x]
         \draw (0,0)--(1,0);
-        \draw[<-](.95,0)--(1.5,0);
+        \draw[<-] (.95,0)--(1.5,0);
       \end{scope}
     }
-    \shade[ball color=cyan] circle(.15) node{$m$};
+    \shade[ball color=cyan] circle (.15) node{$m$};
   \end{tikzpicture}
   \caption{Gravitational field lines from a point mass.}
   \label{fig:grav-field-lines}
@@ -1016,9 +1013,10 @@ In Figure~\ref{fig:two-escapes}, both objects have the same escape velocity.
   \begin{subfigure}{.4\linewidth}
     \centering
     \begin{tikzpicture}[scale=1.7]
-      \node at (0,0) {\pic{.15}{universalGravitation/earth-1200px}};
-      \draw circle (.25) node[below]{$M$};
-      \draw[thick,dashed] circle (1);
+      \node at (0,0) {\pic{.17}{universalGravitation/earth-1200px}};
+      \node[below] at (0,0) {$M$};
+      %\draw circle (.25) node[below]{$M$};
+      \draw[gray] circle (1);
       \draw[mass] (0,1) circle (.05);
       \draw[mass] (2,0) circle (.05);
       \draw[axes] (0,0)--(0,1) node[midway,right=0]{$r$};
@@ -1028,8 +1026,9 @@ In Figure~\ref{fig:two-escapes}, both objects have the same escape velocity.
   \begin{subfigure}{.4\linewidth}
     \centering
     \begin{tikzpicture}[scale=1.7]
-      \node at (0,0) {\pic{.61}{universalGravitation/earth-1200px}};
-      \draw circle (1) node[below]{$M$};
+      \node at (0,0) {\pic{.7}{universalGravitation/earth-1200px}};
+      \node[below] at (0,0) {$M$};
+      %\draw circle (1) node[below]{$M$};
       \draw[mass] (0,1) circle (.05);
       \draw[mass] (2,0) circle (.05);
       \draw[axes] (0,0)--(0,1) node[midway,right]{$r$};
