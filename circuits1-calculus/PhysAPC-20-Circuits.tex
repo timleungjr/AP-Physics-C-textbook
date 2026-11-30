@@ -75,23 +75,23 @@ i.e.:
 %\subsection{Direct Current}
 In a \textbf{direct current} (\textbf{DC}), the flow of charges is always in
 the same direction, but the current itself does not have to be constant in
-time. The examples in Figure~\ref{fig:DC-examples} shows different types of
+time. The examples in Fig.~\ref{fig:DC-examples} shows different types of
 direct currents. Circuits with only resistors has constant, time-independent
-current, like in Figure~\ref{fig:resistive-dc}. Circuits with charging or
+current, like in Fig.~\ref{fig:resistive-dc}. Circuits with charging or
 discharging capacitors have an exponentially decaying current, as shown in
-Figure~\ref{fig:capacitive-dc}. Circuit with capacitors and inductors has a
+Fig.~\ref{fig:capacitive-dc}. Circuit with capacitors and inductors has a
 current that has a sinusoidal component, as shown in
-Figure~\ref{fig:unductive-dc}.
+Fig.~\ref{fig:unductive-dc}.
 \begin{figure}[ht]
   \centering
-  \begin{subfigure}{.28\textwidth}
+  \begin{subfigure}{.3\textwidth}
     \centering
     \begin{tikzpicture}[scale=.8]
       \draw[red,ultra thick] (0,3)--(4,3);
       \draw[axes] (0,0)--(4,0) node[right]{$t$};
       \draw[axes] (0,0)--(0,4) node[above]{$I$};
     \end{tikzpicture}
-    \caption{Resistive circuits}
+    \caption{Resistors}
     \label{fig:resistive-dc}
   \end{subfigure}
   \begin{subfigure}{.34\textwidth}
@@ -102,7 +102,7 @@ Figure~\ref{fig:unductive-dc}.
       \draw[axes] (0,0)--(4,0) node[right]{$t$};
       \draw[axes] (0,0)--(0,4) node[above]{$I$};
     \end{tikzpicture}
-    \caption{Resistive \& capacitive circuits}
+    \caption{Resistors \& Capacitors}
     \label{fig:capacitive-dc}
   \end{subfigure}
   \begin{subfigure}{.34\textwidth}
@@ -113,7 +113,7 @@ Figure~\ref{fig:unductive-dc}.
       \draw[smooth,samples=20,domain=0:3.5,function]
       plot(\x,{sin(120*\x)+2});
     \end{tikzpicture}
-    \caption{Capacitive \& inductive circuits}
+    \caption{Capacitors \& Inductors}
     \label{fig:unductive-dc}
   \end{subfigure}
   \caption{Examples of direct-current circuits}
@@ -128,126 +128,113 @@ In contrast, in an \textbf{alternating current} (\textbf{AC}), the flow of
 charges changes direction, usually as a sinusoidal function of time.
 \begin{figure}[ht]
   \centering
-  \begin{subfigure}{.3\linewidth}
+  \begin{subfigure}{.49\linewidth}
     \centering  
     \begin{tikzpicture}[scale=.8]
       \draw[axes] (0,0)--(5,0) node[right]{$t$};
       \draw[axes] (0,-2)--(0,2) node[above]{$I$};
       \draw[smooth,samples=50,domain=0:4,function] plot(\x,{1.5*sin(150*\x)});
     \end{tikzpicture}
+    \caption{Alternating current with defined frequency}
   \end{subfigure}
-  \begin{subfigure}{.3\linewidth}
+  \begin{subfigure}{.49\linewidth}
     \centering
     \begin{tikzpicture}[scale=.8]
       \draw[axes] (0,0)--(5,0) node[right]{$t$};
       \draw[axes] (0,-2)--(0,2) node[above]{$V$};
       \draw[smooth,samples=40,domain=0:4,function] plot(\x,{1.5*sin(150*\x)});
     \end{tikzpicture}
+    \caption{Alternating voltage from an AC generator}
   \end{subfigure}
+  \caption{Alternating voltage and current}
 \end{figure}
 The power outlet in North America are all AC, with an \emph{rms}
 (root-mean-square) voltage of \SI{120}\volt, and a frequency of \SI{60}\hertz.
 AC current are important in the power generation.
 
-
-
-%\subsection{Quantifying Electric Current}
-
-%The amount of current that pases through a circuit depends on several factors,
-%namely:
-%\begin{itemize}[leftmargin=15pt]
-%\item The charge that each ``charge carrier'' carries. (We already know that
-%  in a metal conductor, the charge carriers are electrons, with an
-%  elementary charge of $e=\SI{1.602e-19}\coulomb$.)
-%\item How many charges are moving through the circuit. This then depends on
-%  the density of the charge carriers inside the conducting material, as well as
-%  the cross sectional area $A$ of the conductor.
-%\item The speed $v_d$ in which the charges moving through the circuit.
-%\end{itemize}
-We can further expand Eq.~\ref{eq:current} to examine the exact quantities that
-the current depends on:
+We can further expand Eq.~\ref{eq:current} using a chain rule to examine the
+exact quantities that electrical current depends on:
 \begin{equation}
-  I(t)=\diff Qt=\left[\frac QV\right]\diff Vt
+  I(t)=\diff Qt=\diff QV\diff Vt
 \end{equation}
 where
 \begin{itemize}[itemsep=6pt]
-\item $Q/V$ is the charge density, which is the amount of charge per volume,
-  as discussed in Section~\ref{section:charge-density}. This is the charge of
-  each charge carrier ($e$)\footnote{We have established that in a metal
-  conductor, the charge carriers are electrons, with a charge of
-  $e=\SI{1.602e-19}\coulomb$.}, multiplied by the \emph{charge carrier density}
-  ($n$):
+\item $\diff QV$ is the charge density, which is the amount of charge per
+  volume, as discussed in Section~\ref{section:charge-density}. For a metal
+  conductor, where charge carriers are evenly distributed in a circuit, this is
+  a constant: the product of charge of each charge carrier
+  ($q$)\footnote{We have established in Chapter~\ref{chapter:electrostatics1}
+  that in a metal conductor, the charge carriers are electrons, with a charge
+  of $q=-e=-\SI{1.602e-19}\coulomb$.}, multiplied by the
+  \emph{charge carrier density} ($n$):
   \begin{equation*}
-    \frac QV=ne
+    \diff QV=\frac QV=nq
   \end{equation*}
   
 \item $\diff Vt$ is the rate the at which the volume of charges moves through
-  the conductor. This is just the ``volume flux'' that was discussed in
-  Chapter~\ref{chapter:gauss}, and it is the speed $v_d$ at which the charges
+  the conductor. This is just the ``volumetric flow rate'', or the
+  ``velocity flux'', that was introduced in Chapter~\ref{chapter:gauss} before
+  the discussion on Gauss's law. It is the speed ($v_d$) at which the charges
   are moving, called the \textbf{drift velocity}, multiplied by the
-  cross-sectional area of the coductor $A$:
+  cross-sectional area of the coductor ($A$):
   \begin{equation*}
     \diff Vt=v_dA
   \end{equation*}
-  
 \end{itemize}
-%  is just
-%  the \textbf{charge carrier density} (number of charge carriers per volume)
-%  $n$ times the \textbf{elementary charge} $e$
-%\item $\diff V/t$ is the
-
-%, give by the wire's cross-section area $A$ times the
-%  \textbf{drift velocity} $v_d$ of the charge carrier
-%\end{itemize}
 Collecting the terms, we arrive at the equation:
-\begin{equation}
+\begin{important-equation}
   I(t)=neAv_d
-\end{equation}
-
+\end{important-equation}
 Calculating the charge carrier density ($n$) in a \emph{metal} conductor
 involves a few steps based on the physical information about the metal:
 \begin{enumerate}[itemsep=6pt]
-\item Divide the metal's density $\rho$ by its molar mass $M$ to find the
-  \emph{number of moles of atoms per \si{\metre^3}}
-\item Multiply by Avogadro's number $N_A=\num{6.0221e23}$ to find
-  \emph{number of atoms per \si{\metre\cubed}}
-\item Multiply by the number of free electrons per atom $k$ for that particular
-  metal to find \emph{the number of charge carriers per \si{\metre\cubed}}
+\item Divide the metal's density ($\rho$) by its molar mass ($M$) to find the
+  \emph{number of moles of atoms per cubic metre}
+\item Multiply by Avogadro's constant ($N_A=\num{6.0221e23}$) to find
+  \emph{number of atoms per cubic metre}
+\item Multiply by the number of charge carrieres (free electrons) per atom $k$
+  for that particular metal to find \emph{the number of charge carriers per
+  cubic metre}. This value is either 1 or 2.
 \end{enumerate}
 Collecting all the terms from the last slide, we have:
-\begin{equation}
-  \boxed{n=\frac{\rho kN_A}M}
-\end{equation}
-%\begin{center}
-%  \begin{tabular}{l|c|c}
-%    \rowcolor{pink}
-%    \textbf{Quantity} & \textbf{Symbol} & \textbf{SI Unit} \\ \hline
-%    Charge carrier density   & $n$    & \si{\per\metre\cubed} \\
-%    Density of material      & $\rho$ & \si{\kilo\gram\per\metre\cubed} \\
-%    Free electrons per atom  & $k$    & \\
-%    Avogadro's number        & $N_A$  & \si{\per\mol}\\
-%    Molar mass               & $M$    & \si{\kilo\gram\per\mol}
-%  \end{tabular}
-%\end{center}
-For copper, $M=\SI{63.54e-3}{\kilo\gram\per\mol}$,
-$\rho=\SI{8.96e3}{\kilo\gram\per\metre\cubed}$, $k=1$ and therefore
-$n=\SI{8.5e28}{\per\metre\cubed}$.
+\begin{important-equation}
+  n=\frac{\rho kN_A}M
+\end{important-equation}
+The charge carrier density would be a \emph{very} large number. For example,
+for copper, where
+\begin{itemize}
+\item molar mass: $M=\SI{63.54e-3}{\kilo\gram\per\mol}$
+\item density: $\rho=\SI{8.96e3}{\kilo\gram\per\metre\cubed}$, and
+\item $k=1$
+\end{itemize}
+The charge carrier desnity is $n=\SI{8.5e28}{\per\metre\cubed}$.
 %The drift velocity is in the order of
 %$v\approx\SI1{\milli\metre\per\second}$.
+
+\begin{example}[Drift velocity in a copper wire]
+  Consider a standard ``00 gauge'' copper wire with a diameter of
+  \SI{9.27}{\milli\metre}, carrying a DC current of \SI{100}\ampere. Calculate
+  the drift velocity of the electrons in the wire. Assume that the conductor is
+  made of pure copper with the physical properties indicated above.
+
+  \vspace{.1in}\textbf{Solution:} I will get around it when I have time!
+\end{example}
+
 
 An alternate description of the electric current is to express it in
 terms of the \textbf{current density} $J$, with a unit of of \emph{amp\`{e}re
 per meters squared} (\si{\ampere\per\meter\squared}).\footnote{We had
 previously encountered this quantity when studying Amp\`{e}re's law.}
-\begin{equation}
-  \boxed{I(t)=J(t)A}
-\end{equation}
+\begin{important-equation}
+  I(t)=J(t)A
+\end{important-equation}
 It is obvious from the previous expression that the current density is the
 product of the charge carrier density, elementary charge, and the drift
 velocity:
-\begin{equation}
-  \boxed{J=nev_d}
-\end{equation}
+\begin{important-equation}
+  J=nev_d
+\end{important-equation}
+
 
 
 \subsection{Electric Current in Metal Conductors}
@@ -297,7 +284,7 @@ velocity is in the other of 0.1 to \SI1{\milli\metre\per\second}.
 In reality, in a metal condcutor, electric current comes from motion of the
 negatively-charged electrons moving in the \emph{opposite} direction of
 convention current, called the \textbf{electron flow}, or
-\textbf{electron current}, as shown in Figure~\ref{fig:electron-flow}.
+\textbf{electron current}, as shown in Fig.~\ref{fig:electron-flow}.
 The electron's motion is chaotic, because as they move,
 they collide with other electrons and with the atoms in the metal. The drift
 velocity is the \emph{average} speed of the electrons. For circuit analysis,
@@ -339,7 +326,7 @@ we use the conventional current for simplicity.
       \draw[vector] (3.4,1.9)--+(1.5,0);
 
       \draw[thick,fill=pink!20] (3.8,0) circle (.4) node{$+$};
-      \draw[vector] (4.2,0)--+(1.5,0) node[right=-2]{\small$\vec F_\text{elec}$};
+      \draw[vector] (4.2,0)--+(1.5,0) node[right=-2]{$\bm F_\text{elec}$};
 
       \draw[thick,fill=pink!20] (5.3,-2) circle (.4) node{$+$};
       \draw[vector] (5.7,-2)--+(1.5,0);
@@ -385,7 +372,7 @@ Materials that are formed by ionic bonds (e.g.\ sodium chloride, or table salt)
 do not conduct electricity, but they can be dissolved, for example, in water,
 and the solution containing the ions is now conductive. Positive ions move
 towards negative terminal; while negative ions move towards positive terminal,
-as shown in Figure~\ref{fig:current-in-solutions}.
+as shown in Fig.~\ref{fig:current-in-solutions}.
 \begin{figure}[ht]
   \centering
   \begin{tikzpicture}
@@ -465,7 +452,7 @@ as shown in Figure~\ref{fig:current-in-solutions}.
 Georg Ohm discovered that when a current is passed through a piece of metal
 conductor, the voltage (electric potential difference) $V$ across the two ends
 of the metal is proportional to the amount of current ($I$) through it
-(Figure~\ref{fig:ohm1}).
+(Fig.~\ref{fig:ohm1}).
 \begin{figure}[ht]
   \centering
   \begin{tikzpicture}[thick,scale=.37]
@@ -504,7 +491,7 @@ the current through the device is linear are called \textbf{ohmic devices}.
 Incandescent light bulbs and heating elements are examples of ohmic devices.
 If we plot the current vs.\ voltage for the device, we would find a straight
 line; the slope of the graph is the inverse of the resistance, as shown in
-Figure~\ref{fig:ohmic-relationship}.
+Fig.~\ref{fig:ohmic-relationship}.
 \begin{figure}[ht]
   \centering
   \begin{subfigure}{.32\textwidth}
@@ -528,13 +515,12 @@ Figure~\ref{fig:ohmic-relationship}.
     \caption{Non-ohmic}
     \label{fig:non-ohmic-relationship}
   \end{subfigure}
-  \caption{Relationship between current and voltage for ohmic and non-ohmic
-    devices.}
+  \caption{$I$ vs.\ $V$ relationships for ohmic and non-ohmic devices}
   \label{fig:i-vs-v-diagrams}
 \end{figure}
 
 \begin{remark}
-  For clarification, the graphs in Figure~\ref{fig:i-vs-v-diagrams} are plotted as
+  For clarification, the graphs in Fig.~\ref{fig:i-vs-v-diagrams} are plotted as
   $I$ vs.\ $V$. This is because we usually alter the voltage as an
   \emph{input}, and then measure the resulting current in the circuit as an
   \emph{output}. From this point of view, it makes sense that $V$ is the
@@ -548,12 +534,15 @@ Figure~\ref{fig:ohmic-relationship}.
 
 \subsection{Non-Ohmic Devices}
 
-Loads that are \textbf{non-ohmic} do not obey Ohm's law; the relationship
-between voltage and current is \emph{not} linear, as shown in
-Figure~\ref{fig:non-ohmic-relationship}. The majority of devices that we
-encounter in circuits are non-ohmic. The include:
+Devices or loads that are \textbf{non-ohmic} do not obey Ohm's law; the
+relationship between voltage and current is \emph{not} linear. An example of
+those similar to a light-emitted diode (LED) is shown in
+Fig.~\ref{fig:non-ohmic-relationship}. Non-ohmic behaviours in loads happens
+when the energy in the circuit is not dissipated as electromagetic radiations.
+In fact, the majority of devices that we encounter in circuits are non-ohmic.
+They include:
 \begin{itemize}
-\item Semi-conductor devices used for electronics
+\item Semi-conductor devices used in electronics
   \begin{itemize}
   \item Vacuum tubes
   \item Transistors
@@ -579,7 +568,6 @@ its length $L$, and inversely proportional to the cross-sectional area $A$:
 \begin{important-equation}
   R=\int\dl R=\rho\int_0^L\frac{\dl x}{A(x)}
 \end{important-equation}
-
 
 \begin{table}[ht]
   \centering
@@ -621,6 +609,10 @@ inside the wire and current density $\bm J$:
   \quad\text{or}\quad
   \rho=\left|\frac EJ\right|
 \end{important-equation}
+In a conductor, the electrons are free to move, and the electric field tend to
+be weak, and the resistivity is low. In contrast, in an insulator, electrons
+cannot move easily, therefore the electric field are generally strong, and the
+resistivity is high.
 %\begin{center}
 %  \begin{tabular}{l|c|c}
 %    \rowcolor{pink}
@@ -631,11 +623,7 @@ inside the wire and current density $\bm J$:
 %  \end{tabular}
 %\end{center}
 %\begin{itemize}
-%\item In a conductor, the electrons are free to move, and the electric
-%  field tend to be weak, and the resistivity is low.
-%\item In an insulator, electrons cannot move easily, therefore the electric
-%  field are generally strong, and the resistivity is high.
-%\end{itemize}
+
 
 
 
@@ -644,28 +632,30 @@ Instantaneous power $P$ is the rate at which work $W$ is done, and from
 electrostatics, the change in electric potential energy $\Delta E_q$ is
 proportional to the amount of charge $q$ and the voltage $V$. This gives a very
 simple expression for power through a resistor:  
-\begin{equation}
-  P=\diff Wt=\diff {E_q}t=\diff{(qV)}t=\left(\diff qt\right)V
-  \;\rightarrow\;\boxed{P=IV}
-\end{equation}
+\begin{equation*}
+  P=\diff Wt=\diff {E_q}t=\diff{(qV)}t
+  =\underbracket[1pt]{\left(\diff qt\right)}_IV
+\end{equation*}
+leading to the equation:
+\begin{important-equation}
+  P=IV
+\end{important-equation}
 Combining Ohm's law with the above equation gives two additional expressions
 for power through a resistor:
-\begin{equation}
-  \boxed{
-    P=\frac{V^2}R
-  }\quad\quad
-  \boxed{
-    P=I^2R
-  }
-\end{equation}
+\begin{important-equation}
+  P=\frac{V^2}R\quad\text{and}\quad
+  P=I^2R
+  \quad\text{(ohmic devices)}
+\end{important-equation}
 
 
 
 \section{Other Circuit Devices}
 
-Aside from the necessary circuit devices,
-
-For example, an energy sources may include:
+Aside from the necessary circuit devices, there can also be other circuit
+devices that are not strictly necessary, but can be very imporatnt. For
+example, an energy sources may include those shown in
+Fig.~\ref{fig:energy-sources}.
 \begin{figure}[ht]
   \centering
   \begin{subfigure}{.32\textwidth}
@@ -712,26 +702,20 @@ For example, an energy sources may include:
     \caption{AC voltage source}
   \end{subfigure}
   \caption{Examples of energy sources in an electric circuit}
+  \label{fig:energy-sources}
 \end{figure}
-
 In voltaic cells and batteries, the \emph{emf} is controlled chemically; the
 raw \emph{emf} output from each solar cell may vary, but the overall
 \emph{emph} from a solar panel is generally controlled by a a device called a
 \emph{maximum power-point tracker}; a generic DC voltage may not have a
 constant \emph{emf}. A \textbf{capacitor} can also act as a energy source. When
 a capacitor is charged---with charge $+Q$ on one plate, and $-Q$ on the other,
-a voltage is generated, according to the equation $V=Q/C$ (studied in
-Chapter~\ref{chapter:capacitors}).
-%  \begin{center}
-%    \begin{tikzpicture}[thick]
-%      \draw (3,0) to[C,l=Capacitor,o-o] (5,0);
-%    \end{tikzpicture}
-%  \end{center}
-%  Circuits with both resistors and capacitors will be studied next class.
+a voltage is generated, according to the equation $V=Q/C$ (we have already
+discussed it in Chapter~\ref{chapter:capacitors}).
 
 Loads are devices that transforms the electrical energy in the circuit into
 other forms of energy. Examples include those in
-Figure~\ref{fig:non-ohmic-loads}.
+Fig.~\ref{fig:non-ohmic-loads}.
 \begin{figure}[ht]
   \centering
   \begin{subfigure}{.24\textwidth}
@@ -804,6 +788,7 @@ and no current flows through it.)
     \end{tikzpicture}
     \caption{Switch}
   \end{subfigure}
+  \caption{Other very important circuit devices}
 \end{figure}
 
 
@@ -844,13 +829,13 @@ and no current flows through it.)
 
 \section{Measuring Devices}
 
-A \textbf{voltmeter} (Figure~\ref{fig:voltmeter}) is used to measure the voltage
+A \textbf{voltmeter} (Fig.~\ref{fig:voltmeter}) is used to measure the voltage
 across two points in a circuit. To measure the voltage across a load, it is
 placed in \emph{parallel} with a load. % to measure the voltage across it.
 An ideal voltmeter has infinite resistance ($R=\infty$) and no current through
 it ($I=0$).
 
-An \textbf{ammeter} (Figure~\ref{fig:ammeter}) is used to measure the current
+An \textbf{ammeter} (Fig.~\ref{fig:ammeter}) is used to measure the current
 across a point in the circuit. It is placed in \emph{series} with a load to
 measure the current through it. An ideal ammeter has zero resistance ($R=0$),
 thus it does not alter the flow of current in the circuit
@@ -861,29 +846,28 @@ It is placed in \emph{parallel} with a load.
 It can only be used when there is no active current in the circuit.
 \begin{figure}[ht]
   \centering
-  \begin{subfigure}{.32\textwidth}
+  \begin{subfigure}[t]{.325\textwidth}
     \centering
-    \begin{tikzpicture}[scale=1.5]
-      \draw[thick] (.2,0) to[R,l=$R$] (2.8,0);
+    \begin{tikzpicture}[scale=1.4]
+      \draw[thick] (0,0) to[R,l=$R$] (3,0);
       \draw[thick] (.7,0) to[short,*-](.7,-.8)--(2.3,-.8) to[short,-*] (2.3,0);
       \draw[very thick,fill=white] (1.5,-.8) circle (.3) node{V};
     \end{tikzpicture}
     \caption{Voltmeter}
     \label{fig:voltmeter}
   \end{subfigure}
-  \begin{subfigure}{.32\textwidth}
+  \begin{subfigure}[t]{.325\textwidth}
     \centering
-    \begin{tikzpicture}[scale=1.5]
-      \draw[thick] (0,0) to[short] (1,0) to[R,l=$R$] (2.8,0);
+    \begin{tikzpicture}[scale=1.4]
+      \draw[thick] (0,0) to[short] (1,0) to[R,l=$R$] (3,0);
       \draw[very thick,fill=white] (.7,0) circle (.3) node{A};
     \end{tikzpicture}
-    \vspace{.47in}
     \caption{Ammeter}
     \label{fig:ammeter}
   \end{subfigure}
-  \begin{subfigure}{.32\textwidth}
+  \begin{subfigure}[t]{.325\textwidth}
     \centering
-    \begin{tikzpicture}[scale=1.5]
+    \begin{tikzpicture}[scale=1.4]
       \draw[thick] (0,0) to[R,l=$R$] (3,0);
       \draw[thick] (.7,0) to[short,*-] (.7,-.8)--(2.3,-.8) to[short,-*](2.3,0);
       \draw[very thick,fill=white] (1.5,-.8) circle (.3) node{$\Omega$};
@@ -927,7 +911,7 @@ the current which flows out.
   \caption{An example of the junction law}
   \label{fig:junction-law}
 \end{figure}
-In the example in Figure~\ref{fig:junction-law}, there are 4 paths to the
+In the example in Fig.~\ref{fig:junction-law}, there are 4 paths to the
 junction at the centre, with $I$ flowing into the junction, and $I_1$, $I_2$,
 $I_3$ flowing out, then the junction law says that
 \begin{equation*}
@@ -945,7 +929,7 @@ must be no accumulation of charges anywhere in the circuit.
 
 In the \textbf{voltage law}, the voltage changes around any closed loop in
 the circuit must sum to zero, no matter what path you take through an
-electrical circuit. In the example in Figure~\ref{fig:voltage-law}, voltage gains
+electrical circuit. In the example in Fig.~\ref{fig:voltage-law}, voltage gains
 and losses from any of the loops always sum to zero:
 \begin{align*}
   +\mathcal E-V_1-V_2 &= 0\quad\text{(ABCHA)}\\
@@ -994,7 +978,7 @@ connected in parallel (side by side) must be the same:
 %The voltage changes around any closed loop in the circuit must sum to zero,
 %no matter what path you take through an electric circuit. This also applies
 %regardless of what circuit devices are along the path. In the example shown
-%in Figure~\ref{fig:kvl1}, a resistor $R$, capacitor $C$ and an inductor $L$ are
+%in Fig.~\ref{fig:kvl1}, a resistor $R$, capacitor $C$ and an inductor $L$ are
 %in parallel with a battery of emf $\mathcal E$.
 %
 %\begin{figure}[ht]

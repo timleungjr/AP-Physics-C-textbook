@@ -1,4 +1,5 @@
-\chapter{Faraday's Law and Magnetic Induction}
+%\chapter{Faraday's Law and Magnetic Induction}
+\chapter{Magnetic Induction}
 
 
 
@@ -18,11 +19,10 @@
 
 Magnetic flux through any surface $\mathcal S$ is defined as:
 \begin{important-equation}
-  \Phi_\text{mag}=\int_\mathcal{S}\bm B\cdot\dl{\bm A}
+  \Phi_\text{mag}=\int_{\mathcal S}\bm B\cdot\dl{\bm A}
 \end{important-equation}
-where $\bm B$ is the magnetic field, and $\dl{\bm A}$ is the infinitesimal
-area pointing \textbf{outwards}. Note that magnetic flux can also be
-expressed as:
+where $\bm B$ is the magnetic field, and $\dl{\bm A}$ is the infinitesimal area
+pointing \textbf{outwards}. Note that magnetic flux can also be expressed as:
 \begin{important-equation}
   \Phi_\text{mag}=\int_{\mathcal S}(\bm B\cdot\hat n)\dl A
 \end{important-equation}
@@ -58,8 +58,8 @@ Magnetic flux $\Phi_\text{mag}$ can change due to any of these reasons:
 
 \section{Faraday's Law}
 \textbf{Faraday's law} states that the time rate of change of magnetic flux
-induces electric field $\bm E$ in a circuit, and therefore an
-induced electromotive force, or \emph{emf}, $\mathcal E$ (voltage gain):
+induces electric field $\bm E$ in a circuit, and therefore an induced
+electromotive force, or \emph{emf}, $\mathcal E$ (voltage gain):
 \begin{important-equation}
   \mathcal E=-\oint\bm E\cdot\dl{\bm\ell}={\color{red}-}\diff{\Phi_\text{mag}}t
 \end{important-equation}
@@ -68,61 +68,66 @@ The negative sign {\color{red}highlighted in red} is the result of
 
 
 
-\subsection{Example}
+\subsection{Time-Dependent Magnetic Field Strength}
+
 A loop of wire is place inside a uniform time-dependent magnetic field
 $\bm B_\text{in}(t)$ into the page that is increasing in magnitude in time.
-The plane of the loop is perpendicular to $\bm B$.
+The plane of the loop is perpendicular to $\bm B$. The problem is shown in
+Fig.~\ref{fig:time-dependent-field1}. The shaded area enclosed the by the wire
+loop is the area for calculating the magnetic flux.
 \begin{figure}[ht]
   \centering
   \begin{tikzpicture}[scale=.35]
     \foreach \xx in {-4.5,-3,...,4.5}{
       \foreach \yy in {-4.5,-3,...,4.5}
-      \node at (\xx,\yy) {\color{cyan}$\times$};
+      \node at (\xx,\yy) {\color{blue}$\times$};
     }
-    \node[cyan] at (2.75,5.4) {$\bm B_\text{in}$};
+    \node[blue] at (2.75,5.4) {$\bm B_\text{in}(t)$};
     \draw[ultra thick] circle (3);
     
-    \draw[ultra thick,fill=magenta!50,opacity=.5] circle (3);
+    \draw[ultra thick,fill=gray!10,opacity=.4] circle (3);
     
-    \node[thick,draw=red,fill=red!5,text width=4.8cm]
-    (flux) at (-14,2.8){\color{red}
-      Magnetic flux through the wire loop into the page is increasing, and
-      it is a function of time:
-    
-      \begin{displaymath}
-        \Phi_\text{mag}(t)=\int_{\mathcal S}\bm B(t)\cdot\dl{\bm A}=B(t)A
-      \end{displaymath}\par
-    };
-    \draw[thick,->,red] (flux) to[out=0,in=110] (-.75,1.5)
-    node[below=-2]{\scriptsize$\mathcal S$};
-    
-    \node[thick,draw=green!60!black,fill=green!5,text width=4.8cm]
-    (emf) at (-14,-4.8){\color{green!60!black}
-      An electric field $\bm E$ is generated inside the wire, resulting in
-      an induced \emph{emf} $\mathcal E$:
-      
-      \begin{displaymath}
-        \mathcal E=\left|\diff{\Phi_\text{mag}}t\right|
-      \end{displaymath}\par
-    };
-    %\draw[thick,->,green!60!black] (flux)--(emf);
-    \foreach \x in {0,45,90,...,360}
-    \draw[rotate=\x,vector,green!60!black] (3,0)--(3,2.5);
-    
-    \node[thick,draw=blue!70!black,fill=blue!5,text width=4.7cm]
-    (curr) at (14,0){\color{blue!70!black}
-      An induced current runs in the wire in direction of the electric
-      field (Ohm's law):
-      
-      \begin{displaymath}
-        I=\frac{\mathcal E}R
-      \end{displaymath}\par
-      $R$ is the internal resistance of the wire loop
-    };
-  %\draw[thick,->,blue!70!black] (emf) to[out=0,in=270] (curr);
-  
-    \draw[vector,blue!70!black] (2.7,0) arc (0:300:2.7) node[above]{$I$};
+%    \node[thick,draw=red,fill=red!5,text width=4.8cm]
+%    (flux) at (-14,2.8){\color{red}
+%      Magnetic flux through the wire loop into the page is increasing, and
+%      it is a function of time:
+%    
+%      \begin{displaymath}
+%        \Phi_\text{mag}(t)=\int_{\mathcal S}\bm B(t)\cdot\dl{\bm A}=B(t)A
+%      \end{displaymath}\par
+%    };
+%    \draw[thick,->,red] (flux) to[out=0,in=110] (-.75,1.5)
+%    node[below=-2]{\scriptsize$\mathcal S$};
+%    
+%    \node[thick,draw=green!60!black,fill=green!5,text width=4.8cm]
+%    (emf) at (-14,-4.8){\color{green!60!black}
+%      An electric field $\bm E$ is generated inside the wire, resulting in
+%      an induced \emph{emf} $\mathcal E$:
+%      
+%      \begin{displaymath}
+%        \mathcal E=\left|\diff{\Phi_\text{mag}}t\right|
+%      \end{displaymath}\par
+%    };
+%    %\draw[thick,->,green!60!black] (flux)--(emf);
+%    \foreach \x in {0,45,90,...,360}
+%    \draw[rotate=\x,vector,green!60!black] (3,0)--(3,2.5);
+%    
+%    \node[thick,draw=blue!70!black,fill=blue!5,text width=4.7cm]
+%    (curr) at (14,0){\color{blue!70!black}
+%      An induced current runs in the wire in direction of the electric
+%      field (Ohm's law):
+%      
+%      \begin{displaymath}
+%        I=\frac{\mathcal E}R
+%      \end{displaymath}\par
+%      $R$ is the internal resistance of the wire loop
+%    };
+%  %\draw[thick,->,blue!70!black] (emf) to[out=0,in=270] (curr);
+%  
+%    \draw[vector,blue!70!black] (2.7,0) arc (0:300:2.7) node[above]{$I$};
   \end{tikzpicture}
+  \caption{A loop of wire perpendicular to a time-dependent magnetic field}
+  \label{fig:time-dependent-field1}
 \end{figure}
 
 One remaining (and very important) question: how do we know the
@@ -130,16 +135,12 @@ direction of the electric field $\bm E$ and current $I$?
 %
 %
 %
-\section{Lenz's Law}
+%\section{Lenz's Law}
 To find the direction of the current, we apply \textbf{Lenz's law}:
-\begin{center}
-  \fcolorbox{black}{yellow!10}{
-    \begin{minipage}{.97\textwidth}
-      \textbf{LENZ'S LAW:} The induced \emph{emf} and induced current are in
-      such are direction as to oppose the change that produces them
-    \end{minipage}
-  }
-\end{center}
+\begin{definition}
+  \textbf{LENZ'S LAW:} The induced \emph{emf} and induced current are in such
+  are direction as to oppose the change that produces them
+\end{definition}
 The law comes from the conservation of energy, which disallows perpetual
 motion machines.
 %  %So basically, the conservation of energy
@@ -184,7 +185,7 @@ motion machines.
 
 
 
-\section{AC Generator}
+\subsection{AC Generator}
 
 A simple AC (alternating current) generator makes use of the fact that a 
 coil rotating against a fixed magnetic field has a changing magnetic flux.
@@ -237,11 +238,10 @@ of change of magnetic flux:
 %%    \eq{-.15in}{
 %%      I=\frac{\mathcal E}R
 %%      \end{equation}
-%%  
-%
-%
-%
-\section{Motional EMF}
+
+
+
+\subsection{Motional EMF}
 What happens when I slide the rod to the right?
 \begin{figure}[ht]
   \centering
@@ -320,55 +320,83 @@ as we expect from Lenz's law.
 
 \begin{figure}[ht]
   \centering
-  \begin{tikzpicture}[auto,node distance=105, thick]
+  \begin{tikzpicture}[auto,node distance=65,very thick]
     \node[fill=pink!40,font=\large] (a) {
-      $\displaystyle\Phi_\text{mag}=\int_{\mathcal S}\bm B\cdot\dl{\bm A}$};
-    \node[fill=green!20,font=\large] (b) [right of=a] {
-      $\displaystyle\left|\diff{\Phi_\text{mag}}t\right|=\mathcal E$};
-    \node[fill=blue!20,font=\large] (c) [right of=b] {
-      $I=\dfrac{\mathcal E}R$};
-    \node[fill=orange!20,font=\large] (d) [right of=c]{
-      $P=I^2R=\dfrac{\mathcal E^2}R$};
-    \draw[->] (a)--(b);
-    \draw[->] (b)--(c);
-    \draw[->] (c)--(d);
-    \draw[<-,red] (a)--+(0,-1.3)
-    node[draw=red,fill=pink!30,text width=2.7cm,below,font=\scriptsize]{
-      Find the loop of circuit and calculate magnetic flux $\Phi_\text{mag}$ through it
-      as a function of time 
+      $\displaystyle\Phi_\text{mag}(t)=\int_S\bm B\cdot\dl{\bm A}$
     };
-
-    \draw[<-,green!60!black] (b)--+(0,-1.3) node[
-      draw=green!60!black,fill=green!10,text width=2.8cm,below,font=\scriptsize
+    \node[fill=green!20,font=\large] (b) [below of=a] {
+      $\displaystyle\mathcal E(t)=\left|\diff{\Phi_\text{mag}}t\right|$
+    };
+    \node[fill=blue!20,font=\large] (c) [below of=b] {
+      $I(t)=\dfrac{\mathcal E(t)}{R(t)}$
+    };
+    \node[fill=orange!20,font=\large] (d) [below of=c]{
+      $P(t)=IV=I^2R=\dfrac{\mathcal E^2}R$
+    };
+    \draw[vector] (a)--(b);
+    \draw[vector] (b)--(c);
+    \draw[vector] (c)--(d);
+    
+    \draw[red] (a)--+(-2.5,-.2) node[
+      draw=red,
+      fill=pink!30,
+      text width=3.5cm,
+      left,
+      font=\small
     ]{
-      Take time derivative to find the induced \emph{emf} $\mathcal E$
-      generated in the circuit loop
+      Find the loop of circuit and calculate magnetic flux $\Phi_\text{mag}$
+      through it as a function of time.
     };
 
-    \draw[<-,blue!80!black] (c)--+(0,-1.3) node (cc) [
-      draw=blue!80!black,fill=blue!10,text width=2.9cm,below,font=\scriptsize
+    \draw[green!60!black] (b)--+(2.5,.7) node[
+      draw=green!60!black,
+      fill=green!10,
+      text width=3.5cm,
+      above right,
+      font=\small
+    ]{
+      Take time derivative to find the magnitude if the induced \emph{emf}
+      $\mathcal E$ generated in the circuit loop
+    };
+
+    \draw[blue!80!black] (c)--+(-2.3,1) node (cc) [
+      draw=blue!80!black,
+      fill=blue!10,
+      text width=3.7cm,
+      left,
+      font=\small
     ]{
       Apply Ohm's law to find the induced current in the circuit. $R$ can be the
       internal resistance, or a resistor in the circuit
     };
 
-    \draw[<-,orange] (d)--+(0,-1.3) node[
-      draw=orange,fill=orange!10,text width=3.2cm,below,font=\scriptsize
+    \draw[orange] (d)--+(-2.8,.1) node[
+      draw=orange,
+      fill=orange!10,
+      text width=3.1cm,
+      left,
+      font=\small
     ]{
-      Calculate power dissipated in the circuit, and compare to the
-      power input
+      Calculate the power dissipated in the circuit
     };
 
-    \node[fill=gray!20,draw=black,font=\scriptsize,text width=7.2cm]
-    (I) at (1.9,-3.9) {Direction of induced current $I$ must produce a magnetic
-      field that opposes the change in magnetic flux.
-      \begin{itemize}
-      \item If $\Phi_\text{mag}$ is increasing, magnetic field must decrease it
-      \item If $\Phi_\text{mag}$ is decreasing, magnetic field must increase it
-      \end{itemize}\par
+    \draw (c)--+(2.5,.2) node[
+      fill=gray!20,
+      draw=black,
+      font=\small,
+      right,
+      text width=3.5cm
+    ]{
+      Direction of induced current $I$ must produce a magnetic
+      field that opposes the change in magnetic flux
+%      \begin{itemize}
+%      \item If $\Phi_\text{mag}$ is increasing, magnetic field must decrease it
+%      \item If $\Phi_\text{mag}$ is decreasing, magnetic field must increase it
+%      \end{itemize}\par
     };
-    \draw[->] (cc) to[out=270,in=0] (I);
+%    \draw[->] (C) to[out=270,in=0] (I);
   \end{tikzpicture}
+  \caption{Flow chart for solving Faraday's law problems}
 \end{figure}
 
 
@@ -425,28 +453,28 @@ the core is proportional to the current $I$:
 Since $\bm B\propto I$, the magnetic flux through the core of the solenoid
 (really $\Phi_\text{mag}=NBA$, where $A$ is the cross-sectional area of the solenoid
 and $N$ is the number of coils) is therefore also proportional to $I$, i.e.
-\begin{equation}
-  \boxed{\Phi_\text{mag}=LI}
-\end{equation}
+\begin{important-equation}
+  \Phi_\text{mag}=LI
+\end{important-equation}
 where $L$ is the called the \textbf{self inductance} of the coil. For a
 solenoid, we can see that the self inductance is given by:
 \begin{important-equation}
   L=\frac{\Phi_\text{mag}}I=\mu_0 n^2A\ell
 \end{important-equation}
 
-\begin{center}
-  \begin{tabular}{l|c|c}
-    \rowcolor{pink}
-    \textbf{Quantity} & \textbf{Symbol} & \textbf{SI Unit} \\ \hline
-    Self inductance & $L$ & \si\henry\\
-    Vacuum permeability & $\mu_0$ & \si{\tesla.\metre\per\ampere} \\
-    Number of coils per unit length & $n$ & \si\ampere \\
-    Cross-section area of the solenoid & $A$ & \si{\metre\squared} \\
-    Length of the solenoid & $\ell$ & \si\metre
-  \end{tabular}
-\end{center}
+%\begin{center}
+%  \begin{tabular}{l|c|c}
+%    \rowcolor{pink}
+%    \textbf{Quantity} & \textbf{Symbol} & \textbf{SI Unit} \\ \hline
+%    Self inductance & $L$ & \si\henry\\
+%    Vacuum permeability & $\mu_0$ & \si{\tesla.\metre\per\ampere} \\
+%    Number of coils per unit length & $n$ & \si\ampere \\
+%    Cross-section area of the solenoid & $A$ & \si{\metre\squared} \\
+%    Length of the solenoid & $\ell$ & \si\metre
+%  \end{tabular}
+%\end{center}
 Note that $A\ell$ is the \emph{enclosed volume} of the solenoid. The SI unit
-for self inductance is a \textbf{henry} (\si\henry).
+for self inductance is a \emph{henry} (\si\henry).
 
 %\begin{frame}{Self Inductance and Induced EMF}
 If the current changes, the magnetic flux changes as well, therefore inducing

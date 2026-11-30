@@ -96,7 +96,7 @@ derived from Coulomb's law.
 
 Since Gauss's law is a \emph{fundamental} equation, it should apply to
 \emph{any} arbitrary-shaped Gaussian surface around \emph{any} arbitrary
-distribution of charges, like those shown in Figure~\ref{fig:2-gaussians}. In the
+distribution of charges, like those shown in Fig.~\ref{fig:2-gaussians}. In the
 present example, two arbitrary Gaussian surfaces ($S_1$ and $S_2$) enclose an
 arbitrarily-shaped charge $Q_\text{encl}$. The electric field at the surface
 $S_1$ is stronger, but the electric flux is integrated over a smaller Gaussian
@@ -203,14 +203,14 @@ the integral can turn in to an algebraic expression.
 
 
 
-\section{Radially Symmetric Configurations}
+\section{Spherical Configurations}
 
 
 \subsection{Point Charge}
 We can use Gauss's law to find the magnitude of the electric field near a
 point charge $q$. We place a spherical Gaussian surface of radius $r$, with the
 centre of the Gaussian sphere at the point charge, as shown in
-Figure~\ref{fig:pt-charge-gaussian}. In this case, the point charge is positive,
+Fig.~\ref{fig:pt-charge-gaussian}. In this case, the point charge is positive,
 and the electric field is radially outward, in the $+\hat{\bm r}$-direction
 (i.e.\ $E$ is only a function of $r$).
 \begin{figure}[ht]
@@ -239,7 +239,8 @@ reduces to a multiple:
 Since the surface area of a sphere is $A=4\pi r^2$, we find that the magnitude
 of the electric field to be:
 \begin{equation*}
-  E=\frac q{\varepsilon_0A}=\frac1{4\pi\varepsilon_0}\frac q{r^2}=\frac{kq}{r^2}
+  E=\frac q{\varepsilon_0A}=\frac1{4\pi\varepsilon_0}\frac q{r^2}
+  %=\frac{kq}{r^2}
 \end{equation*}
 Of course, we recover the expression that we have already defined in
 Eq.~\ref{eq:pt-charge-E}.
@@ -249,7 +250,7 @@ Eq.~\ref{eq:pt-charge-E}.
 
 \subsection{Uniformly-Charged Spherical Shell}
 Consider a uniformly-charged spherical thin shell with radius $R$ and a total
-charge of $Q$, as shown in Figure~\ref{fig:spherical-charged-shell}.
+charge of $Q$, as shown in Fig.~\ref{fig:spherical-charged-shell}.
 \begin{figure}[ht]
   \centering
   \begin{tikzpicture}
@@ -278,27 +279,27 @@ are interested in the electric field inside ($r_i<R$) and outside ($r_o>R$) the
 sphere. To analyis the electric field, we contruct two spherical Gaussian
 surfaces concentric with the sphere, one inside and one outside the sphere.
 
-\textbf{Inside the shell ($r_i<R$):} There is no enclosed charge, therefore
-the electric field must be zero:
+Inside the shell ($r_i<R$), there is no enclosed charge, therefore the electric
+field must be zero:
 \begin{equation*}
   \oint_{\mathcal S}\bm E\cdot\dl{\bm A}=\frac{q_\text{encl}}{\varepsilon_0}=0
   \quad\quad\longrightarrow\quad\quad E=0
 \end{equation*}
-\textbf{Outside the shell ($r_o>R$):} The entire spherical charge is inside the
-Gaussian surface, therefore enclosed charge is $Q$. By symmetry, the magnitude
-of the electric field must be the same throughout the Gaussian surface, and
-with a direction in in the outwardly radial ($+\hat{\bm r}$) direction, which
-is also the outward normal direction of the Gaussian surface. Like the point
-charge, integration can be avoid:
+Outside the shell ($r_o>R$), the entire spherical charge is inside the Gaussian
+surface, therefore enclosed charge is $Q$. By symmetry, the magnitude of the
+electric field must be the same throughout the Gaussian surface, and with a
+direction in the outwardly radial ($+\hat{\bm r}$) direction, which is also the
+outward normal direction of the Gaussian surface. Like the point charge,
+integration can be avoid:
 \begin{equation}
   \oint_{\mathcal S}\bm E\cdot\dl{\bm A}=\frac Q{\varepsilon_0}
-  \quad\quad\longrightarrow\quad\quad E=\frac Q{\varepsilon_0A}
-  =\frac1{4\pi\varepsilon_0}\left[\frac Q{r^2}\right]
+  \quad\quad\to\quad\quad E=\frac Q{\varepsilon_0A}
+  =\frac1{4\pi\varepsilon_0}\frac Q{r^2}
 \end{equation}
 Electric field outside a spherical shell is the same equation as the point
 charge.
 
-Figure~\ref{fig:E-spherical-shell} shows the electric field strength $|\bm E|$
+Fig.~\ref{fig:E-spherical-shell} shows the electric field strength $|\bm E|$
 as a function of the distance $r$ from the centre of the shell.
 \begin{figure}[ht]
   \centering
@@ -317,7 +318,7 @@ as a function of the distance $r$ from the centre of the shell.
   \label{fig:E-spherical-shell}
 \end{figure}
 This graph may be familiar, because the graph for the gravitational field
-strength inside a uniform shell (Figure~\ref{fig:spherical-shells}) is exactly
+strength inside a uniform shell (Fig.~\ref{fig:spherical-shells}) is exactly
 the same. This shows that Gauss's law can also be used to compute gravitational
 fields of symmetrical masses. To adapt the law for gravity, we replace the
 constant $\varepsilon_0$ with $-4\pi G$.\footnote{The negative sign is necessary
@@ -330,7 +331,7 @@ toward the masses.}
 \subsection{Uniformly-Charged Sphere}
 For a slightly more difficult example, consider a uniformly-charged sphere
 with radius $R$ and a total charge of $Q$, as shown in
-Figure~\ref{fig:uniform-spherical-charge}. The charge is evenly spread over the
+Fig.~\ref{fig:uniform-spherical-charge}. The charge is evenly spread over the
 entire volume of the sphere.
 \begin{figure}[ht]
   \centering
@@ -427,12 +428,12 @@ the sphere.
 \subsection{Charge Rod with Uniform Density}
 Gauss's law can be used to find the electric fields inside and outside an
 infinitely-long charged rod of radius $R$ with uniform charge density, as shown
-in Figure~\ref{fig:charged-rod}. In this example, since the rod is infinitely
+in Fig.~\ref{fig:charged-rod}. In this example, since the rod is infinitely
 long, the total charge would be infinite, it would be easier to describe the
 charge by its charge density $\rho$.
 \begin{figure}[ht]
   \centering
-  \begin{subfigure}{.6\linewidth}
+  \begin{subfigure}{.8\linewidth}
     \centering
     \begin{tikzpicture}[scale=.6,thick]
       \draw[dashed,violet,fill=violet!30,opacity=.2] (0,2.8)--(8,2.8)
@@ -463,7 +464,9 @@ charge by its charge density $\rho$.
       }
       \draw[violet] (7.5,-2.8)--(6,-5) node[left]{Gaussian surface};
     \end{tikzpicture}
+    \caption{Side View}
   \end{subfigure}
+  
   \begin{subfigure}{.25\linewidth}
     \centering
     \begin{tikzpicture}[scale=.6]
@@ -483,6 +486,7 @@ charge by its charge density $\rho$.
         \draw (0,0)--(5,0) node[right]{Gaussian surface};
       \end{scope}
     \end{tikzpicture}
+    \caption{End View}
   \end{subfigure}
   \caption{Infinitely-Long charged rod with uniform charge density}
   \label{fig:charged-rod}

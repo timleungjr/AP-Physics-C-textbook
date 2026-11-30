@@ -105,7 +105,7 @@ connected to a capacitor ($C$) that is initially charged to a voltage of
 $V_c=Q_0/C$ where $Q_0$ was the initial charge across the capacitor
 plates\footnote{As a reminder, the positive ``terminal'' carries a charge of
 $+Q$, and the negative ``terminal'' has a charge of $-Q$}. The circuit is shown
-in Figure~\ref{fig:RC1}.
+in Fig.~\ref{fig:RC1}.
 \begin{figure}[ht]
   \centering
   \begin{tikzpicture}[scale=1.5,thick]
@@ -179,7 +179,7 @@ agreement with Ohm's law.
 \subsection{Charging a Capacitor}
 The reverse of discharging a capacitor is to charge up the capacitor, by
 connecting the capacitor $C$, a resistor $R$ and a constant voltage source
-$\mathcal E$ in series, as shown in Figure~\ref{fig:RC2}. The capacitor is
+$\mathcal E$ in series, as shown in Fig.~\ref{fig:RC2}. The capacitor is
 initially uncharged (i.e.\ $Q(0)=0$ and therefore $V_c(0)=0$).
 
 \begin{figure}[ht]
@@ -271,22 +271,23 @@ and we are interested in:
   has been closed for a long time''.
 \end{itemize}
 
-\begin{center}
-  \begin{tikzpicture}[scale=1.2,american voltages,thick]
-    \draw (0,0) to[battery1,l=12<\volt>] (0,2) to[R=4<\ohm>] (2,2)
-    to[short,-*] (2.46,2.3);
-    \draw (2.5,2) to[short,*-] (3,2) to[short] (4,2)
-    to[C=6<\micro\farad>] (4,0)--(0,0);
-    \draw (3,0) to[R=8<\ohm>] (3,2);
-  \end{tikzpicture}
-\end{center}
-\textbf{Example:} The capacitor in the circuit is initially uncharged. Find
-the current through the battery
-\begin{enumerate}
-\item Immediately after the switch is closed
-\item A long time after the switch is closed
-\end{enumerate}
-
+\begin{example}
+  The capacitor in the circuit shown below is initially uncharged.
+  \begin{center}
+    \begin{tikzpicture}[american voltages,thick]
+      \draw (0,0) to[battery1,l=12<\volt>] (0,2) to[R=4<\ohm>] (2,2)
+      to[short,-*] (2.46,2.3);
+      \draw (2.5,2) to[short,*-] (3,2) to[short] (4,2)
+      to[C=6<\micro\farad>] (4,0)--(0,0);
+      \draw (3,0) to[R=8<\ohm>] (3,2);
+    \end{tikzpicture}
+  \end{center}
+  Find the current through the battery:
+  \begin{enumerate}
+  \item Immediately after the switch is closed
+  \item A long time after the switch is closed
+  \end{enumerate}
+ \end{example}
 
 
 
@@ -295,7 +296,7 @@ Coils and solenoids in circuits are known as ``inductors'' and have large self
 inductance $L$. When connected to a circuit, this self inductance prevents
 currents rising and falling instantaneously. A basic \textbf{\emph{LR} circuit}
 consists of a resistor ($R$) and an inductor ($L$) connected in series with a
-constant voltage source ($\mathcal E$), as shown in Figure~\ref{fig:LR}. The
+constant voltage source ($\mathcal E$), as shown in Fig.~\ref{fig:LR}. The
 inductor has a large self inductance, but the resistance is negligible.
 \begin{figure}[ht]
   \centering
@@ -354,13 +355,30 @@ behaviour in the circuit:
 \end{itemize}
 These two points will allow us to solve more complicated problems.
 
+\begin{example}
+  Find the current through the battery
+  \begin{center}
+    \begin{tikzpicture}[american voltages,thick]
+      \draw (0,0) to[battery1,l=12<\volt>] (0,2) to[R=4<\ohm>] (2,2)
+      to[short,-*] (2.46,2.3);
+      \draw (2.5,2) to[short,*-] (3,2) to[short] (4,2)
+      to[L=6<\henry>] (4,0)--(0,0);
+      \draw (3,0) to[R=8<\ohm>] (3,2);
+    \end{tikzpicture}
+  \end{center}
+  \begin{enumerate}
+  \item Immediately after the switch is closed
+  \item A long time after the switch is closed
+  \end{enumerate}
+\end{example}
 
 
-\section{\emph{LC} Circuit}
+
+\section{LC Circuit}
 The final type of circuit is the \emph{LC} circuit. In its simplest form, the
 circuit has an inductor ($L$) and capacitor ($C$) connected in series. The
 capacitor is initially charged to a voltage of $V_c$, as shown in
-Figure~\ref{fig:LC}.
+Fig.~\ref{fig:LC}.
 \begin{figure}[ht]
   \centering
   \begin{tikzpicture}[american voltages,scale=1.2,thick]

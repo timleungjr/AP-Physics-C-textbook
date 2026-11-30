@@ -1,4 +1,4 @@
-\chapter{Electrostatics, Part 1 (Point Charges)}
+\chapter{Electrostatics of Point Charges}
 \label{chapter:electrostatics1}
 
 
@@ -11,18 +11,17 @@ The SI unit of charge is a \emph{coulomb}, which is defined as the amount of
 charge that one \emph{amp\`{e}re} of current passing through a circuit in one
 second:
 \begin{equation*}
-  \SI1\coulomb=\SI1\ampere\cdot\SI1\second
+  \SI1\coulomb=\SI1{\ampere\second}
 \end{equation*}
-At this time, we have not defined what an amp\`{e}re of current is. It is one
-of the seven base SI units, and it is defined based on the magnetic force that
-two current-carrying wire exert on each other.
+At this time, we have not discussed the definition of an amp\`{e}re of current.
+It is one of the seven base SI units, and it is defined based on the magnetic
+force that two current-carrying wire exert on each other.
 
 With the development of atomic theory in the beginning of the 20th Century, we
 understand that there are two stable elementary particles that carry an
 electrical charge. The positive charge is carried by the proton, while the
 negative the charge is carried by the electron. The proton is inside the
-nucleus of the atom, while the electron orbits around the nucleus.
-
+nucleus of the atom, while the electron ``orbits'' around the nucleus.
 %    \begin{center}
 %      \textbf{Proton}
 %    \end{center}
@@ -38,8 +37,6 @@ nucleus of the atom, while the electron orbits around the nucleus.
 %    \item Mass: $m_e=\SI{9.109e-31}{\kilo\gram}$
 %    \item Charge: $e^-=\SI{-1.602e-19}\coulomb$
 %    \end{itemize}
-
-
 Although the mass of the electron and the proton are different, they both carry
 the same amount of charge, called the elementary charge $e$, with a value of
 \begin{equation*}
@@ -48,25 +45,32 @@ the same amount of charge, called the elementary charge $e$, with a value of
 The proton carries a charge of $+e$, while the electron carries a charge of
 $-e$.
 
-A ``charge particle'' $q$ may be a single electron, a single proton, an ion, or
-any object that has an imbalance of protons and electrons. The total charge of
-an object is the difference between the number of protons ($N_\text{proton}$) and
-electrons ($N_\text{electron}$), multiplied by the elementary charge $e$:
+In our current discussion, a ``charged particle'' $q$ may be
+\begin{itemize}
+\item a single electron
+\item a single proton
+\item an ion (positive or negative), or
+\item any object that has an imbalance of protons and electrons
+\end{itemize}
+The total charge of an object is the difference between the number of protons
+($N_\text{proton}$) and electrons ($N_\text{electron}$), multiplied by the
+elementary charge $e$:
 \begin{equation}
-  q=e|N_\text{proton}-N_\text{electrons}|
+  q=e\left(N_\text{proton}-N_\text{electrons}\right)
 \end{equation}
+If there are more protons than electrons, the total charge is positive; if
+there are more electrons, the total charge is negative.
 
 
 
 \section{Coulomb's Law for Electrostatic Force}
 
-We will begin with \textbf{electrostatics}, where charges that are not moving
-(or moving slowly) relative to one another
-
-Electric charges exert an \textbf{electrostatic force}\footnote{Also known as
-the \textbf{electric force}, or the \textbf{coulomb force}. It is a
-fundamental force; and also a conservative force.} $\bm F_q$ on each other.
-The direction of the force is based on the \emph{sign} of the charges:
+Our discussion begins with \textbf{electrostatics}, where charges that are not
+moving (or moving slowly) relative to one another. Electric charges exert an
+\textbf{electrostatic force}\footnote{Also known as the
+\textbf{electric force}, or the \textbf{coulomb force}. It is a fundamental
+force; and also a conservative force.} $\bm F_\text{elec}$ on each other. The
+direction of the force is based on the \emph{sign} of the charges:
 \begin{itemize}
 \item Like charges \emph{repel} (positive \& positive; negative \& negative)
 \item Opposite charges \emph{attract} (positive \& negative)
@@ -74,91 +78,89 @@ The direction of the force is based on the \emph{sign} of the charges:
 as shown in Fig.~\ref{fig:coulomb-charge}.
 \begin{figure}[ht]
   \centering
-  \begin{subfigure}{.7\linewidth}
+  \begin{subfigure}{.32\linewidth}
     \centering
     \begin{tikzpicture}[scale=.6]
-      \draw[vectors] (0,0)--(2,0) node[above]{$\bm F_q$};
-      \draw[vectors] (6,0)--(4,0) node[above]{$\bm F_q$};
+      \draw[vectors] (0,0)--(0,2) node[above=0]{$\bm F_\text{elec}$};
+      \draw[vectors] (0,6)--(0,4) node[below=0]{$\bm F_\text{elec}$};
       \draw[poscharge] circle (.4) node[white]{$\bm +$};
-      \draw[negcharge] (6,0) circle (.4) node[white]{$\bm -$};
+      \draw[negcharge] (0,6) circle (.4) node[white]{$\bm -$};
     \end{tikzpicture}
-    \caption{Electrostatic force between opposite charges is attractive}
+    \caption{Attractive force between opposite charges}
   \end{subfigure}
-  
-  \begin{subfigure}{.7\linewidth}
+  \begin{subfigure}{.32\linewidth}
     \centering
     \begin{tikzpicture}[scale=.6]
-      \draw[vectors] (0,0)--(-2.5,0) node[above]{$\bm F_q$};
-      \draw[vectors] (2.5,0)--(5,0) node[above]{$\bm F_q$};
+      \draw[vectors] (0,0)--(0,-2.5) node[below=0]{$\bm F_\text{elec}$};
+      \draw[vectors] (0,2.5)--+(0,2.5) node[above=0]{$\bm F_\text{elec}$};
       \draw[poscharge] circle (.4) node[white]{$\bm +$};
-      \draw[poscharge] (2.5,0) circle (.4) node[white]{$\bm +$};
+      \draw[poscharge] (0,2.5) circle (.4) node[white]{$\bm +$};
     \end{tikzpicture}
-    \caption{Electrostatic force between two positive charges is repulsive}
+    \caption{Repulsive force between two positive charges}
   \end{subfigure}
-  
-  \begin{subfigure}{.7\linewidth}
+  \begin{subfigure}{.32\linewidth}
     \centering
     \begin{tikzpicture}[scale=.6]
-      \draw[vectors] (0,0)--(-2.5,0) node[above]{$\bm F_q$};
-      \draw[vectors] (2.5,0)--(5,0) node[above]{$\bm F_q$};
+      \draw[vectors] (0,0)--(0,-2.5) node[below=0]{$\bm F_\text{elec}$};
+      \draw[vectors] (0,2.5)--+(0,2.5) node[above=0]{$\bm F_\text{elec}$};
       \draw[negcharge] circle (.4) node[white]{$\bm -$};
-      \draw[negcharge] (2.5,0) circle (.4) node[white]{$\bm -$};
+      \draw[negcharge] (0,2.5) circle (.4) node[white]{$\bm -$};
     \end{tikzpicture}
-     \caption{Electrostatic force between two negative charges is repulsive}
+     \caption{Reulsive force between two negative charges}
   \end{subfigure}
   \caption{Electrostatic force between charged particles}
   \label{fig:coulomb-charge}
 \end{figure}
-
 The magnitude of the electrostatic force between two \emph{point charges} is
 given by \textbf{Coulomb's law}:
 \begin{important-equation}
-  F_q=\frac{k\left|q_1q_2\right|}{r^2}
+  F_\text{elec}=\underbracket[1pt]{\frac1{4\pi\varepsilon_0}}_k
+  \frac{k\left|q_1q_2\right|}{r^2}
   \label{eq:coulombs-law}
 \end{important-equation}
-
-where $k$ is called \textbf{Coulomb's constant},with a value of
-\begin{equation*}
-  k=\SI{8.99e9}{\newton\metre\squared\per\coulomb\squared}
-\end{equation*}
-Coulomb's law is defined based on another fundamental constant called the
-\textbf{permittivity of free space}, or \textbf{vacuum permittivity}
-($\varepsilon_0$):
-\begin{important-equation}
-  k=\frac1{4\pi\varepsilon_o}
-\end{important-equation}
-Permittivity of free space is a measure of how well a vacuum can resist the
-formation of an electric field, with a value of
+where $\varepsilon_0$ is a fundamental constant called the
+\textbf{permittivity of free space}, or \textbf{vacuum permittivity}, with a
+value of:
 \begin{equation*}
   \varepsilon_0=\SI{8.85e-12}{C^2/N.m^2}
 \end{equation*}
-A vacuum is not particularly good at resisting electric fields from forming,
-hence the very small value of $\varepsilon_0$. However, inside dielectric
-materials, the effective permittivity would be much higher.
+Permittivity of free space is a measure of how well a vacuum can resist the
+formation of an electric field. A vacuum is not particularly good at resisting
+electric fields from forming, hence the very small value of $\varepsilon_0$.
+However, inside dielectric materials, the effective permittivity would be much
+higher. Coulomb's law is often expressed in terms of another fundamental
+constant $k$, called the \textbf{Coulomb's constant}, with a value of:
+\begin{equation*}
+  k=\SI{8.99e9}{\newton\metre\squared\per\coulomb\squared}
+\end{equation*}
+Coulomb's constant is related to the permittivity of free space by:
+\begin{important-equation}
+  k=\frac1{4\pi\varepsilon_o}
+\end{important-equation}
+Like the point mass model used in the law of universal gravitation
+(see Chapter~\ref{chapter:gravity}), in Coulomb's law, charges $q_1$ and $q_2$
+are also assumed to be \emph{point charges} that do not occupy any space. In
+reality, of course, point charges do not actually exist, therefore $r$ cannot
+be zero, and $\bm F_\text{elec}$ cannot be infinitely large. But whether you can
+treat a charge as a point charge is a matter of scale. If the charge is the
+size of an electron or a proton, then even at the scale of the atom. However,
+if the charge is a large piece of metal of irregular shape, then the
+point-charge model can be very inaccurate near the charge. Additionally, using
+the point charge model for charges, we must also assume that one charge is not
+inside another.
 
-Like the point mass model used in the law of universal gravitation, in
-Coulomb's law, charges $q_1$ and $q_2$ are also assumed to be
-\emph{point charges} that do not occupy any space. In reality, of course, point
-charges do not actually exist, therefore $r$ cannot be zero, and $\bm F_q$
-cannot be infinitely large. But whether you can treat a charge as a point
-charge is a matter of scale. If the charge is the size of an electron or a
-proton, then even at the scale of the atom. However, if the charge is a large
-piece of metal of irregular shape, then the point-charge model would be very
-inaccurate near the charge. Additionally, using the point charge model for
-charges, we must also assume that one charge is not inside another.
+As is the case for \emph{all} forces, the electrostatic force obeys the third
+law of motion: if $q_1$ exerts an electrostatic force $\bm F_\text{elec}$ on
+$q_2$, then $q_2$ likewise exerts a reaction force of $-\bm F_\text{elec}$ on
+$q_1$. The two forces are equal in magnitude and opposite in direction.
 
-As is the case for \emph{all} forces, the electrostatic force obeys the third law
-of motion: if $q_1$ exerts an electrostatic force $\bm F_q$ on $q_2$, then
-$q_2$ likewise exerts a reaction force of $-\bm F_q$ on $q_1$. The two
-forces are equal in magnitude and opposite in direction.
-
-Coulomb's law has a very similar form to the law of universal
-%gravitation (Eq.~\ref{eq:law-of-gravity}).
-gravitation.
-The major difference is that whereas masses are \emph{always} positive, and the
-gravitational force is \emph{always} attractive, charges can be either positive
-or negative, and therefore the electrostatic force may be attractive or
-repulsive. Nevertheless, much of the analysis used
+Coulomb's law has a very similar form to the law of universal gravitation
+(Eq.~\ref{eq:law-of-gravity}). The major difference is that whereas masses are
+\emph{always} positive, and the gravitational force is \emph{always}
+attractive, charges can be either positive or negative, and therefore the
+electrostatic force may be attractive or repulsive. Nevertheless, much of the
+analysis used is very similar to those presented in
+Chapter~\ref{chapter:gravity}.
 
 
 %\section{Review: The Charges Are}
@@ -183,8 +185,8 @@ repulsive. Nevertheless, much of the analysis used
 %\section{Coulomb's Law for Electrostatic Force}
 %\begin{center}
 %  \begin{tikzpicture}[scale=.65]
-%    \draw[vector,red] (0,0)--(2,0) node[right]{$\bm F_q$};
-%    \draw[vector,blue] (8,0)--(6,0) node[left] {$\bm F_q$};
+%    \draw[vector,red] (0,0)--(2,0) node[right]{$\bm F_\text{elec}$};
+%    \draw[vector,blue] (8,0)--(6,0) node[left] {$\bm F_\text{elec}$};
 %    \shade[ball color=red] circle (.2) node[above]{$q_1$};
 %    \shade[ball color=blue] (8,0) circle (.2) node[above]{$q_2$};
 %    \draw[dashed] (0,0)--(0,-1.5);
@@ -195,12 +197,12 @@ repulsive. Nevertheless, much of the analysis used
 %The \textbf{electrostatic force}\footnote{It is also known as the
 %\textbf{electric force} or \textbf{coulomb force} in different textbooks and
 %technical journals. We will use these terms interchangeably throughout the
-%course.} $\bm F_q$ is a mutually repulsive/attractive force between all
+%course.} $\bm F_\text{elec}$ is a mutually repulsive/attractive force between all
 %charged objects. The force that point charge $q_1$ exerts on $q_2$ is given
 %by \textbf{Coulomb's law}:
 %
 %\begin{equation}
-%  \boxed{\bm F_q=\frac{kq_1q_2}{|\bm r_{12}|^2}\hat{\bm r_{12}}}
+%  \boxed{\bm F_\text{elec}=\frac{kq_1q_2}{|\bm r_{12}|^2}\hat{\bm r_{12}}}
 %\end{equation}
 %
 %
@@ -228,27 +230,6 @@ repulsive. Nevertheless, much of the analysis used
 %
 %
 %
-%
-%\section{Coulomb's Constant}
-%\begin{equation}
-%  \boxed{\bm F_{12}=\frac{kq_1q_2}{|\bm r_{12}|^2}\hat{\bm r_{12}}}
-%\end{equation}
-%
-%The constant $k$ in the Coulomb's law is called the
-%\textbf{coulomb's constant}, defined as:
-%\begin{equation}
-%  k=\dfrac1{4\pi\epsilon_0}=
-%  \SI{8.99e9}{\newton\metre\squared\per\coulomb\squared}
-%\end{equation}
-%where $\epsilon_0$ is a fundamental constant called the
-%\textbf{permittivity of free space}, or \textbf{vacuum permittivity}. It
-%measures a vacuum's ability to resist the formation of an electric field:
-%\begin{equation}
-%  \epsilon_0=\SI{8.85e-12}{C^2/N.m^2}
-%\end{equation}
-%
-%
-%
 %\section{Coulomb's Law for Electrostatic Force}
 %\begin{center}
 %  \begin{tikzpicture}[scale=.5]
@@ -268,16 +249,17 @@ repulsive. Nevertheless, much of the analysis used
 %  and opposite in direction.
 %\item $q_1$ and $q_2$ are assumed to be \emph{point charges} that do not
 %  occupy any space
-%\item The scalar form is often used as well, since the direction of $F_q$ can
+%\item The scalar form is often used as well, since the direction of $F_\text{elec}$ can
 %  easily be found:
 %  \begin{equation}
-%    \boxed{F_q=\frac{kq_1q_2}{r^2}}
+%    \boxed{F_\text{elec}=\frac{kq_1q_2}{r^2}}
 %  \end{equation}
 %\end{itemize}
 
-
-%\section{More Than One Charge}
-\begin{figure}[H]
+For a charge $Q$ that is subjected to the influence of multiple discrete
+point charges $q_i$, such as the example in
+Fig.~\ref{fig:multiple-charges-force},
+\begin{figure}[ht]
   \centering
   \begin{tikzpicture}[scale=.37]
     \shade[ball color=red] circle (.72) node[white]{$Q$};
@@ -299,7 +281,7 @@ repulsive. Nevertheless, much of the analysis used
     
     \begin{scope}[rotate=260]
       \draw[vector,violet] (.72,0)--(1.4,0) node[right]{$\bm F_4$};
-      \shade[ball color=violet] (9,0) circle (.8) node[white]{$q_4$};
+      \shade[ball color=violet] (7,0) circle (.6) node[white]{$q_4$};
     \end{scope}
     
     \begin{scope}[rotate=125]
@@ -309,33 +291,27 @@ repulsive. Nevertheless, much of the analysis used
   \caption{A charge $Q$ subjected to multiple electric forces}
   \label{fig:multiple-charges-force}
  \end{figure}
-For a charge $Q$ that is subjected to the influence of multiple discrete
-point charges $q_i$, such as the example in
-Fig.~\ref{fig:multiple-charges-force}, the total electrostatic force that $Q$
-experiences is the vector sum of all the forces $\bm F_i$:
+the total electrostatic force that $Q$ experiences is the vector sum of all the
+forces $\bm F_i$:
 \begin{important-equation}
   \bm F
   =\sum_i\bm F_i
   =kQ\left(\sum_{i=1}^N\frac{q_i}{r_i^2}\hat{\bm r_i}\right)
 \end{important-equation}
-As $N\rightarrow\infty$, the summation becomes an integral, and can now be
-used to describe the force from charges with \emph{spatial extend} i.e.\
-charges that take up physical space (e.g.\ a continuous distribution of
-charges):
+As $N\rightarrow\infty$, the summation becomes an integral, and can now be used
+to describe the force from charges with \emph{spatial extend} i.e.\ charges
+that take up physical space (e.g.\ a continuous distribution of charges):
 \begin{important-equation}
   \bm F
   =\int\dl{\bm F}
   =kQ\int\frac{\dl q}{r^2}\hat{\bm r}
 \end{important-equation}
-
-
-
-There is a net force that acts on $Q$, therefore it will accelerate (second
-law of motion) with an acceleration of
+There is a net force that acts on $Q$, therefore it will accelerate (second law
+of motion) with an acceleration of
 \begin{equation*}
-  a=\frac{\bm F_\text{tot}}{m_Q}
+  a=\frac{\bm F_\text{tot}}{m_\text{elec}}
 \end{equation*}
-where $m_Q$ is the mass of charge $Q$. However, we note that even if
+where $m_\text{elec}$ is the mass of charge $Q$. However, we note that even if
 $q_1,\ldots,q_N$ remain stationary, as soon as $Q$ moves, all the forces acting
 on it (and therefore its acceleration) will change in both magnitude and
 direction. In general, predicting the motion of $Q$ is difficult because of the
@@ -361,154 +337,141 @@ mass $\dl m$ concept discussed earlier in Chapter~\ref{chapter:cm}:
       \rho(x,y,z)=\diff qV\quad\rightarrow\quad \dl q=\rho(x,y,z)\dl V
     \end{equation}
 \end{itemize}
-
 \begin{remark}
   Let's be careful here. The Greek letter \emph{rho} ($\rho$) is used in
-  different contexts in this book. Throughout Part~\ref{part:mechanics} of
-  this book, it is used exclusively for mass density.
-  %in Chapter~\ref{chapter:cm}.
-  Here, we are using it for \emph{charge} density (charge per unit volume).
-  Later, in Chapter~\ref{chapter:circuits}, we will use the same symbol for
-  resistivity of a material. It is important that we don't get mixed up with
-  the notation.
+  different contexts in this book. Throughout most parts of this book, it is
+  used for mass density. Here, we are using it for \emph{charge} density
+  (charge per unit volume). Later, in Chapter~\ref{chapter:circuits}, we will
+  also use the same symbol for resistivity of a material. It is important that
+  we don't get mixed up with the notation.
 \end{remark}
 
-    
+
+
+
 \section{Electric Field}
+
 In light of our new knowledge of the coulomb's law in
 Eq.~\ref{eq:coulombs-law}, and its similarity to the law of universal
 gravitation in Eq.~\ref{eq:universal-grav}, the expression for
 \textbf{electric field} $\bm E$ can be obtained by repeating the same procedure
 as with gravitational field, by grouping the variables in Coulomb's law:
 \begin{equation}
-  F_q
+  F_\text{elec}
   =\underbrace{
-    \left[\frac{kq_1}{|\bm r_{12}|^2}\hat{\bm r}\right]
+    \left[\frac1{4\pi\varepsilon_0}\frac{q_1}{|\bm r_{12}|^2}\hat{\bm r}\right]
   }_{\bm E}q_2
 \end{equation}
-Just as the gravitational field is a vector function that shows how a mass
+Just as the gravitational field is a vector field function that shows how a mass
 influences the gravitational forces on other masses in its vicinity, here, the
 electric field function $\bm E$ created by $q_1$ shows how it influences the
 electrostatic forces on other charged particles in its vicinity.
 
 The electric field a distance $r$ away from a point charge $q$ is given by:
 \begin{important-equation}
-  \bm E(q,\bm r)=\frac{kq}{r^2}\hat{\bm r}
+  \bm E(q,\bm r)=\frac1{4\pi\varepsilon_0}\frac q{r^2}\hat{\bm r}
    \quad\text{(point charge)}
   \label{eq:pt-charge-E}
 \end{important-equation}
-%\begin{center}
-%  \begin{tabular}{l|c|c}
-%    \rowcolor{pink}
-%    \textbf{Quantity} & \textbf{Symbol} & \textbf{SI Unit} \\ \hline
-%    Electric field intensity    & $\bm E$ & \si{\newton\per\coulomb}\\
-%    Coulomb's constant          & $k$   & \si{N.m^2/C^2} \\
-%    Source charge               & $q$   & \si\coulomb \\
-%    Distance from source charge & $r$ & \si\metre \\
-%    Radially outward direction from point source & $\hat{\bm r}$ &
-%  \end{tabular}
-%\end{center}
-The direction of $\bm E$ is radially outward from a positive point charge
-and radially inward toward a negative charge. The SI unit for electric field
-is \textbf{newton per coulomb} (\si{\newton\per\coulomb}) or
-\textbf{volt per meter} (\si{\volt\per\metre}). Both units are equivalent,
-and both are used in AP exams.
+The direction of $\bm E$ is radially outward from a positive point charge and
+radially inward toward a negative charge. The SI unit for electric field is
+\textbf{newton per coulomb} (\si{\newton\per\coulomb}) or
+\textbf{volt per meter} (\si{\volt\per\metre}). Both units are equivalent, and
+both are used in AP exams.
 
 When multiple discrete point charges are present, the total electric field at
 any position $\bm r$ is the vector sum of all the fields $\bm E_i$:
 \begin{important-equation}
   \bm E
   =\sum_i\bm E_i
-  =k\left(\sum_{i=1}^N\frac{q_i}{r_i^2}\hat{\bm r_i}\right)
+  =\frac1{4\pi\varepsilon_0}\left(\sum_{i=1}^N\frac{q_i}{r_i^2}\hat{\bm r_i}\right)
    \quad\text{(multiple point charges)}
 \end{important-equation}
 As $N\rightarrow\infty$, the summation becomes an integral, and can now be
 used to describe the electric field generated by \emph{charge distributions
 with spatial extend}:
 \begin{important-equation}
-  \bm E=\int\dl{\bm E}=k\int\frac{\dl q}{r^2}\hat{\bm r}
+  \bm E=\int\dl{\bm E}=\frac1{4\pi\varepsilon_0}\int\frac{\dl q}{r^2}\hat{\bm r}
   \quad\text{(continuous charge distribution)}
 \end{important-equation}
 Like the integration for the electrostatic force, integrating $\bm E$ is also
-difficult if the geometry is complex or irregular.
-%In general, this integral is difficult to evaluate for complex geometries.
-%but in AP Physics C, we can usually exploit symmetry.
+difficult (or even impossible) if the geometry is complex or irregular.
 
-
-$\bm E$ itself \emph{doesn't do anything} until another charge interacts with
-it. And when there is a charge $q$, the electrostatic force $\bm F_q$ that
-the charge experiences is proportional to $q$ and $\bm E$, regardless of how
-the electric field is generated\footnote{Analogous to the relationship
-for gravity: $\bm F_g=m\bm g$}:
+Electric field $\bm E$ itself \emph{doesn't do anything} until another charge
+interacts with it. And when there is a charge $q$, the electrostatic force
+$\bm F_\text{elec}$ that the charge experiences is proportional to $q$ and
+$\bm E$, regardless of how the electric field is generated:
 \begin{important-equation}
-  \bm F_q=q\bm E
+  \bm F_\text{elec}=q\bm E
 \end{important-equation}
-A positive charge in the electric field experiences an electrostatic force
-$\bm F_q$ in the same direction as $\bm E$; a negative charge experiences
-a force in the opposite direction as $\bm E$.
+This is analogous to the relationship or gravity: $\bm F_\text{grav}=m\bm g$. A
+positive charge in the electric field experiences an electrostatic force
+$\bm F_\text{elec}$ in the same direction as $\bm E$, while a negative charge
+experiences a force in the opposite direction as $\bm E$.
 
+\textbf{WHAT IS OUR GOAL FOR DEFINING THE ELECTRIC FIELD?}
 
 
 
 \section{Electric Field Lines}
+
 \textbf{Electric field lines} can be used to visualize the direction of the
 electric field. For point charges:
-\begin{center}
-  \begin{tikzpicture}[scale=.5]
-    \shade[ball color=blue] circle (.35) node[white]{\tiny $+q$};
-    \foreach \theta in {15,30,...,360}{
-      \begin{scope}[rotate=\theta,red!70!black,thick]
-        \draw[->] (.35,0)--(3,0);
-        \draw (2.8,0)--(4,0);
-      \end{scope}
-    }
-  \end{tikzpicture}
-  \hspace{.2in}
-  \begin{tikzpicture}[scale=.5]
-    \shade[ball color=blue] circle (.35) node[white]{\tiny $-q$};
-    \foreach \theta in {15,30,...,360}{
-      \begin{scope}[rotate=\theta,red!70!black,thick]
-        \draw (.35,0)--(2.5,0);
-        \draw[<-] (2.3,0)--(4,0);
-      \end{scope}
-    }
-  \end{tikzpicture}
-\end{center}
+\begin{figure}[ht]
+  \centering
+  \begin{subfigure}{.3\linewidth}
+    \centering
+    \begin{tikzpicture}[scale=.5]
+      \shade[ball color=blue] circle (.35) node[white]{\tiny $+q$};
+      \foreach \theta in {15,30,...,360}{
+        \begin{scope}[rotate=\theta,red!70!black,thick]
+          \draw[->] (.35,0)--(3,0);
+          \draw (2.8,0)--(4,0);
+        \end{scope}
+      }
+    \end{tikzpicture}
+  \end{subfigure}
+  \begin{subfigure}{.3\linewidth}
+    \centering
+    \begin{tikzpicture}[scale=.5]
+      \shade[ball color=blue] circle (.35) node[white]{\tiny $-q$};
+      \foreach \theta in {15,30,...,360}{
+        \begin{scope}[rotate=\theta,red!70!black,thick]
+          \draw (.35,0)--(2.5,0);
+          \draw[<-] (2.3,0)--(4,0);
+        \end{scope}
+      }
+    \end{tikzpicture}
+  \end{subfigure}
+  \caption{Electric fields from common charge configurations}
+  \label{fig:field-lines}
+\end{figure}
 
 
-
-
-\begin{center}
-  \pic{.8}{electrostatics/field-lines}
-\end{center}
-\begin{itemize}
-\item Electric field lines must begin and/or end at a charge
-\item Field lines do not cross
-\item Direction of the electric field is tangent to the field lines
-\end{itemize}
-
-
+%\begin{center}
+%  \pic{.8}{electrostatics/field-lines}
+%\end{center}
+%\begin{itemize}
+%\item Electric field lines must begin and/or end at a charge
+%\item Field lines do not cross
+%\item Direction of the electric field is tangent to the field lines
+%\end{itemize}
 
 
 \subsection{Electric Field Along Axis of a Ring Charge}
 
 Suppose you have been given \emph{The One Ring To Rule Them All}, and you
 found out that it is charged! What is its electric field at point $P$ along
-its axis?
-\begin{center}
-  \pic{.5}{electrostatics/physicsbook_emism_graphik_35}
-\end{center}
-Note that calculating the electric field away from the axis is very
+its axis? Note that calculating the electric field away from the axis is very
 difficult.
-
-
-
-
-
-
-\begin{center}
+\begin{figure}[ht]
+  \centering
+  \pic{.5}{electrostatics/physicsbook_emism_graphik_35}
+\end{figure}
+\begin{figure}[ht]
+  \centering
   \pic{.5}{electrostatics/Fig25}
-\end{center}
+\end{figure}
 
 \begin{itemize}
 \item We can separate the electric field $\dl{\bm E}$ (generated by charge
@@ -532,10 +495,11 @@ Integrating this over all charges $\dl q$, we have:
 
 
 \subsection{Electric Field Along Axis of a Uniformly Charged Disk}
+
 Let's extend what we know to a disk of radius $a$ and charge density $\sigma$
-\begin{center}
+\begin{figure}[ht]
   \pic{.5}{electrostatics/serway}
-\end{center}
+\end{figure}
   
 We start with the solution from the ring problem, and replace $Q$ with
 $\dl q=2\pi\sigma r\dl r$:
@@ -551,7 +515,6 @@ This is not an easy integral!
 Luckily for us, the integral is in the form of $\int u^n\dl u$,
 with $u=x^2+r^2$ and $n=\frac{-3}2$. You can find the integral in any math
 textbook:
-
 \begin{equation}
   E_x =2\pi k\sigma\left(1-\frac x{\sqrt{x^2+a^2}}\right)
 \end{equation}
@@ -560,41 +523,42 @@ textbook:
 \section{Electric Potential Energy}
 If an electrostatic force acts on a charge, and if the charge moves, then we
 can calculate the work done by the electrostatic force. Bear in mind that as
-this charge moves, then both the magnitude and direction of $\bm F_q$ are
-likely to change. Therefore, calculating the work done generally requires
+this charge moves, then both the magnitude and direction of $\bm F_\text{elec}$
+are likely to change. Therefore, calculating the work done generally requires
 integrating the electrostatic force along the path $\mathcal S$ of the charge,
 from position $r_0$ to $r_1$:
-%The electrostatic force is a conservative force; 
 \begin{equation}
-  W_q=\int_{\mathcal S}\bm F_q\cdot\dl{\bm r}
-  =kq_1q_2\int_{r_0}^{r_1}\frac{\dl r}{r^2}
-  =-\frac{kq_1q_2} r\Big|^{r_1}_{r_0}=-\Delta U_q
+  W_\text{elec}=\int_{\mathcal S}\bm F_\text{elec}\cdot\dl{\bm r}
+  =\frac{q_1q_2}{4\pi\varepsilon_0}\int_{r_0}^{r_1}\frac{\dl r}{r^2}
+  =-\frac1{4\pi\varepsilon_0}\frac{q_1q_2}r\Big|^{r_1}_{r_0}=-\Delta U_\text{elec}
 \end{equation}
-The work done by $\bm F_q$ is related to the change in
-\textbf{electric potential energy} $U_q$, which is the energy stored between a
-system of two charges. It is defined as:
+The work done by $\bm F_\text{elec}$ is related to the change in
+\textbf{electric potential energy} $U_\text{elec}$, which is the energy stored
+between a system of two charges. It is defined as:
 \begin{important-equation}
-  U_q=\frac{kq_1q_2}r
+  U_\text{elec}=\frac1{4\pi\varepsilon_0}\frac{q_1q_2}r
   \label{eq:Uq}
 \end{important-equation}
 Similar gravitational potential energy (Eq.~\ref{eq:real-Ug}),
 Eq.~\ref{eq:Uq} uses  $r=\infty$ as the reference\footnote{The \emph{reference}
 is where $U=0$ by definition}. However, unlike gravitational potential energy
-which is \emph{always} negative, $U_q$ can be either positive or negative,
+which is \emph{always} negative, $U_\text{elec}$ can be either positive or
+negative,
 because charges can be either positive or negative. When $U_g>0$ (energy stored
 between two positive charges or two negative charges), external work must be
-done to bring the charges from $r=\infty$ to $r$. Conversely, if $U_q<0$
+done to bring the charges from $r=\infty$ to $r$. Conversely, if
+$U_\text{elec}<0$
 (energy stored between one positive and one negative charge), external work is
 done to pull two charges apart from $r$ to $r=\infty$.
 \begin{definition}
   \begin{enumerate}[leftmargin=15pt]
-  \item When the work done by $\bm F_q$ is \emph{positive}, there is a
+  \item When the work done by $\bm F_\text{elec}$ is \emph{positive}, there is a
     \emph{decreases} in electric potential energy by the same amount
-  \item When the work done by $\bm F_q$ is \emph{negative}, there is an
+  \item When the work done by $\bm F_\text{elec}$ is \emph{negative}, there is an
     \emph{increases} in electric potential energy by the same amount
-  \item Work done is path independent: $W_q$ depends on the end points $r_1$ and
-    $r_2$, but not \emph{how} the charges move from $r_1$ to $r_2$
-  \item Only work done by $\bm F_q$ can change $U_q$
+  \item Work done is path independent: $W_\text{elec}$ depends on the end points
+    $r_1$ and $r_2$, but not \emph{how} the charges move from $r_1$ to $r_2$
+  \item Only work done by $\bm F_\text{elec}$ can change $U_q$
   \end{enumerate}
 \end{definition}
 
@@ -650,7 +614,8 @@ done to pull two charges apart from $r$ to $r=\infty$.
 When there are more than two charges, the total potential energy is the
 total between the systems of 2 charges:
 
-\begin{center}
+\begin{figure}[ht]
+  \centering
   \begin{tikzpicture}[scale=1.3]
     \draw (0,0)--(1,-2) node[midway,right]{$r_3$}
     --(-3,-2) node[midway,below]{$r_2$} -- (0,0) node[midway,left=3]{$r_1$};
@@ -658,7 +623,7 @@ total between the systems of 2 charges:
     \draw[mass] (1,-2) circle (.2) node{$q_3$};
     \draw[mass] (-3,-2) circle (.2) node{$q_2$};
   \end{tikzpicture}
-\end{center}
+\end{figure}
 
 \begin{equation}
   U_q=\frac{kq_1q_2}{r_1} +\frac{kq_2q_3}{r_2} +\frac{kq_1q_3}{r_3}
@@ -729,16 +694,14 @@ created by $q_s$. In this case, the potential (the ``constant'') is called the
 \textbf{electric potential}. The unit for electric potential is a \emph{volt}
 which is \emph{one joule per coulomb}, i.e.\
 $\SI1\volt=\SI1{\joule\per\coulomb}$
-\begin{equation}
-  \boxed{
-    V=\frac{U_q}q
-  }
-\end{equation}
+\begin{important-equation}
+  V=\frac{U_q}q
+\end{important-equation}
 The electric potential from a source \underline{\emph{point}} charge $q_s$ is
 therefore:
 \begin{important-equation}
-  V=\frac{kq_s}r
-  \quad\text{from a point charge}
+  V=\frac1{4\pi\varepsilon_0}\frac{q_s}r
+  \quad\text{(point charge)}
 \end{important-equation}
 
 
@@ -761,8 +724,8 @@ therefore:
   \end{tikzpicture}
 \end{center}
 
-For a point charge $q$, every point at a distance $r$ has the same
-electric potential $V$.
+For a point charge $q$, every point at a distance $r$ has the same electric
+potential $V$.
 \begin{itemize}
 \item The red lines have the same electric potential; they are called
   \textbf{equipotential lines}, or \textbf{equipotential contours}
@@ -809,14 +772,13 @@ in agreement with equation for electric potential energy
 When multiple discrete point charges are present, the total electric
 potential is given by the summation\footnote{Note that this is scalar
 summation!}:
-
 \begin{important-equation}
-  V =k\sum_{i=1}^N\frac{q_i}{r_i}
+  V =\frac1{4\pi\varepsilon_0}\sum_{i=1}^N\frac{q_i}{r_i}
 \end{important-equation}
-As $N\rightarrow\infty$, the summation becomes an integral, and we can use it
-to evaluate the potential from a continuous distribution of charges:
+As $N\to\infty$, the summation becomes an integral, and we can use it to
+evaluate the potential from a continuous distribution of charges:
 \begin{important-equation}
-  V =k\int\frac{\dl q}r
+  V =\frac1{4\pi\varepsilon_0}\int\frac{\dl q}r
 \end{important-equation}
   %where $r$ is the distance to the infinitesimal charge $\dl q$
 
@@ -845,11 +807,7 @@ to evaluate the potential from a continuous distribution of charges:
 
 
 
-%\section{Relating $V$ to $\bm E$}
-%In the same way that the fundamental theorem of calculus relates the 
-%electrostatic force ($\bm F_q$) and electric potential energy ($U_q$) by the
-%gradient operator, electric field ($\bm E$) and electric potential ($V$) are
-%also related the same way:
+%
 %
 %\begin{equation}
 %  V(r)=-\int\bm E(r)\cdot\dl{\bm r}\quad\rightarrow\quad
@@ -894,11 +852,6 @@ energy is related to the change in electric potential by:
 \end{equation}
 where $\Delta V$ is called the \textbf{potential difference}
   
-
-
-
-
-
 The change in electric potential is called the
 \textbf{electric potential difference} or \textbf{voltage}:
 \begin{important-equation}
@@ -913,23 +866,19 @@ circuit $\Delta U$ to the voltage drop $\Delta V$:
 \end{equation}
 Electric potential difference also has the unit \emph{volts} (\si\volt)
 
-
-
-
-\section{Relating $V$ and $\Delta V$ to Electric Field}
-Electric potential $V(r)$, a function of space, is related to the electric
-field $E$ by an {\color{red}indefinite} integral:
-\begin{equation}
-  V{\color{red}(r)}=-\int\bm E(\bm r)\cdot\dl{\bm r}
-\end{equation}
-Whereas electric potential difference is related to the electric field $E$
-by a {\color{blue}definite} integral from $r_0$ to $r_1$, with a definite
-value:
-\begin{equation}
-  {\color{blue}\Delta} V
-  =-\int_{\bm r_0}^{\bm r_1}
-  \bm E(\bm r)\cdot\dl{\bm r}
-\end{equation}
+In the same way that the fundamental theorem of calculus relates the 
+electrostatic force ($\bm F_q$) and electric potential energy ($U_q$) by the
+gradient operator, electric field ($\bm E$) and electric potential ($V$) are
+also related the same way. Electric potential $V(r)$, a function of space, is
+related to the electric field $E$ by an \emph{indefinite} integral:
+\begin{important-equation}
+  V(r)=-\int\bm E(\bm r)\cdot\dl{\bm r}
+\end{important-equation}
+while electric potential difference is related to the electric field $E$ by a
+\emph{definite} integral from $r_0$ to $r_1$, with a definite value:
+\begin{important-equation}
+  \Delta V =-\int_{\bm r_0}^{\bm r_1} \bm E(\bm r)\cdot\dl{\bm r}
+\end{important-equation}
 
 
 
@@ -940,7 +889,7 @@ force $\bm F_q$ and electric field $\bm E$ which are vectors
 \begin{itemize}
 \item Electric potential energy:
   \begin{equation}
-    U_q=\frac{kq_1q_2}r
+    U_q=\frac1{4\pi\varepsilon_0}\frac{q_1q_2}r
   \end{equation}
   \item Electric potential:
 

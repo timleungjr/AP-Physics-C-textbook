@@ -889,11 +889,11 @@ direction.
   \begin{tikzpicture}[scale=1.1]
     \begin{scope}[rotate=20,thick]
       \node[rotate=20] at (0,0) {
-        \pic{.22}{circularMotion/bmw-back-small-shadowy}
+        \pic{.245}{circularMotion/bmw-back-small-shadowy}
       };
       \draw (-3,-1)--+(6,0);
       \draw[rotate around={-20:(-3,-.95)}] (-3,-1)--+(6*cos{20},0)
-      node[pos=.25,above=-2]{$\theta$};
+      node[pos=.2,above=-2]{$\theta$};
     \end{scope}
     \fill[red] circle (.1);
     \begin{scope}[vectors,red]
@@ -1320,6 +1320,36 @@ direction:
 
 \section{Multi-body Circular Motion Problems}
 
+For the most part, multi-body problems in circular motion is very similar to
+those of the translational motion that we studied in
+Section~\label{sec:multibody}, be it a problem where two objects are
+connected by cables, by normal force, or stacke together.
+
+\begin{example}
+  A block of mass $m_1$ is attached to a cord of length $L_1$, which is fixed
+  at one end. The mass moves in a horizontal circle supported by a frictionless
+  table. A second block of mass $m_2$ is attached to the first by a cord of
+  length $L_2$ and also moves in a circle, as shown in the diagram below.
+  If the period of the motion is $T$, find the tension in each cord.
+  \begin{center}
+    \pic{.5}{./circularMotion/twoblocks.png}
+  \end{center}
+  \textbf{Solution:} Like all dynamics problems, we start with drawing the
+  free-body diagrams of both masses:
+%  \item On the dots below, draw and label all the forces (not components) that
+%    act on the blocks. Forces should be drawn as arrows originating at, and
+%    pointing away from, the dots that represent the blocks.
+%    \begin{center}
+%      \vspace{1in}
+%      \begin{tikzpicture}
+%        \fill circle (.1) node[left]{$m_1$};
+%        \fill (7,0) circle (.1) node[left]{$m_2$};
+%      \end{tikzpicture}
+%      \vspace{1in}
+%    \end{center}    
+%  \item 
+%  \end{parts}
+\end{example}
 
 
 \begin{example}[Stacked Boxes Circular Motion]
@@ -1340,35 +1370,43 @@ direction:
   $\mu_s=0.30$. A string of length $\ell=\SI{5.0}\metre$ is tied to $m_2$, and
   both masses are swung around without slipping in a horizontal circle.
   Calculate:
-  \begin{enumerate}[label=(\alph*),itemsep=4pt]
+  \begin{enumerate}[label=(\alph*),itemsep=3pt]
   \item The maximum centripetal acceleration of the masses.
   \item The maximum speed of the masses.
-  \item The tension in the string when the masses are moving at maximum speed.
+  \item The tension in the string when the masses at maximum speed.
   \end{enumerate}
-  \textbf{Solution:} This problem is not unlike the stacked object problem that
-  we saw in Example 2.x, except this time, the external force is from the cable
-  tension, and that acceleration is not a translational acceleration, but
-  rather, a centripetal acceleration. We will start with a free-body diagram on
-  $m_1$. For the sake of completeness, we are also drawing the free-body
-  diagram on $m_2$ as well, athough this is not needed for the calculations.
+  \textbf{Solution:} This problem is \emph{very} similar to the stacked object
+  problem that we studied in Section~\ref{sec:stacked1}. This time, however,
+  external force is the cable tension, and acceleration is a centripetal
+  acceleration. We start with the free-body diagrams on $m_1$ and  $m_2$:
   \begin{center}
-    \begin{tikzpicture}[vector,scale=1.2]
-      \fill circle (.1) node[right]{$m_1$};
+    \vspace{-.1in}
+    \begin{tikzpicture}[vector,scale=1.1]
+      \fill circle (.07) node[left]{$m_1$};
       \draw (0,0)--(0,-1) node[left]{$\bm F_{\text{grav},1}$};
       \draw (0,0)--(0,1) node[left]{$\bm F_{\text{norm},21}$};
-      \draw (0,0)--(-1,0) node[left]{$\bm F_\text{fric}$};
+      \draw (0,0)--(1,0) node[below]{$\bm F_\text{fric}$};
     \end{tikzpicture}
     \hspace{.2in}
-    \begin{tikzpicture}[vector,scale=1.2]
-      \fill circle (.1) node[above left]{$m_2$};
+    \begin{tikzpicture}[vector,scale=1.1]
+      \fill circle (.07) node[above left]{$m_2$};
       \draw (0.03,0)--+(0,-1) node[right]{$\bm F_{\text{grav},2}$};
       \draw (-.03,0)--+(0,-1) node[left]{$\bm F_{\text{norm},12}$};
-      \draw (0,0)--(0,1) node[right]{$\bm F_{\text{norm},2}$};
-      \draw (0,0)--(1,0) node[right]{$\bm F_\text{fric}$};
-      \draw (0,0)--(-1.25,0) node[below]{$\bm F_\text{ten}$};
+      \draw (0,0)--(0,1) node[left]{$\bm F_{\text{norm},2}$};
+      \draw (0,0)--(-1,0) node[below]{$\bm F_\text{fric}$};
+      \draw (0,0)--(1.5,0) node[below]{$\bm F_\text{ten}$};
     \end{tikzpicture}
   \end{center}
-  Just as the previous problem, the reason that the $m_1$ can accelerate is
+  \vspace{-.1in}Where $\bm F_\text{fric}$ is the static friction at the interface
+  between $m_1$ and $m_2$. On $m_1$, friction points towards the centre of the
+  circle; on $m_2$, it points away from the centre (as required by the third
+  law of motion). Tension force $\bm F_\text{ten}$ only acts on $m_2$, pointing
+  towards the centre of the circle. There is also a second pair of
+  action-reaction forces: the normal force at the interface between the two
+  masses, where $\bm F_{\text{norm},21}=-\bm F_{\text{norm},2}$.
+  
+  Just as the translational motion problem, the reason that the $m_1$
+  accelerate is
   because of the static friction between $m_1$ and $m_2$. Without it, $m_1$ will
   just slide off $m_2$ while $m_2$ goes into circular motion. Therefore, the
   centripetal force that causes circular motion is static friction:
@@ -1380,21 +1418,43 @@ direction:
   \begin{displaymath}
     \max F_\text{fric}=m_1a_\text{max}\quad\to\quad \mu_sm_1g=m_1a_\text{max}
   \end{displaymath}
-  Cancelling the mass term $m_1$ leads us to the maximum centripetal
-  acceleration that does not depend on the top mass:
+  Cancelling the mass term $m_1$ leads us to the maximum (centripetal)
+  acceleration that is independent of mass. This expression is the same as the
+  one that we derived in Section~\ref{sec:stacked1}.
   \begin{displaymath}
     a_\text{max}=\mu_sg=\boxed{\SI{2.94}{\metre\per\second}}
   \end{displaymath}
-  The maximum speed is therefore:
+  From the definition of centripetal acceleration, we know that maximum speed
+  $v_\text{max}$ occurs at $a_\text{max}$, herefore:
   \begin{displaymath}
-    a_\text{max}=\frac{v_\text{max}^2}r\quad\to\quad
-    v_\text{max}=\sqrt{a_\text{max}r}=\sqrt{\mu_sgr}=
+    a_\text{max}=\frac{v_\text{max}^2}\ell\quad\to\quad
+    v_\text{max}=\sqrt{a_\text{max}\ell}=\sqrt{\mu_sg\ell}=
     \boxed{\SI{3.83}{\metre\per\second}}
   \end{displaymath}
-  Now we consider both blocks as a single object, and the tension force is
-  responsible as the centripetal force for the whole system:
-  \begin{equation}
+  To find the tension force at maximum acceleration, there are two approaches.
+  The \emph{easiest} is to consider both blocks moving in circular motion as a
+  single object/system. In this case, tension force is responsible as the
+  centripetal force for the whole system:
+  \begin{align*}
     F_c=(m_1+m_2)a_c\quad\to\quad
-    F_\text{ten}=(m_1+m_2)a_\text{max}=\mu_s(m_1+m_2)g=\boxed{\SI{26.5}\newton}
-  \end{equation}
+    F_\text{ten}&=(m_1+m_2)a_\text{max}\\
+    &=\mu_s(m_1+m_2)g=\boxed{\SI{26.5}\newton}
+  \end{align*}
+  Alternatively, we can also examine the horizontal forces on $m_2$ alone. In
+  that case, we have the tension force contribution towards centripetal force,
+  $F_c$ while static friction contributes against $F_c$. The equation of motion
+  is therefore:
+  \begin{align*}
+    F_c=m_2a_c\quad\to\quad
+    F_\text{ten}-F_\text{fric}=m_2\frac{v_\text{max}^2}\ell
+  \end{align*}
+  Solving for tension force $F_\text{ten}$, then simplifying the expression, and
+  substituting numerical values, we have the final answer:
+  \begin{align*}
+    \quad\to\quad
+    F_\text{ten}&=\frac{m_2v_\text{max}^2}\ell+F_\text{fric}\\
+    &=\frac{m_2(\mu_sg\ell)}\ell+\mu_sm_1g\\
+    &=\mu_s(m_1+m_2)g=\boxed{\SI{26.5}\newton}
+  \end{align*}
+  which is the same as the answer that obtained previously.
 \end{example}
