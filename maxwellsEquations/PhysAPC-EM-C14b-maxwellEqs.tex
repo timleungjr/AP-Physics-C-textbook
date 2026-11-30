@@ -1,0 +1,298 @@
+\chapter{Maxwell's Equations}
+
+
+\section{Making Amp\`{e}re's Law Better}
+Amp\`{e}re's law, as we know it, only applies to \emph{steady} currents $I_c$:
+
+%  \eq{-.1in}{
+%    \boxed{
+%      \oint_C \vec B\cdot\dl\vec\ell=\mu_0 I_c
+%    }
+%  }
+However,
+\begin{itemize}
+\item Current are usually not steady in $RC$, $RL$, $LC$ or $RLC$ circuits
+\item Applying Amp\`{e}re's law at a charging/discharging capacitor gives an
+  ambiguous answer
+\end{itemize}
+
+%\begin{frame}{Modifying Amp\`{e}re's Law for Unsteady Current}
+%  \begin{center}
+%    \pic{.3}{mag_displacement_fig3}
+%  \end{center}
+Four surfaces bounded by the same circular Amperian loop (think blowing a soap
+bubble). Surfaces \numlist{1;2;4} have currents penetrating through them, but
+surface 3 does not.
+
+
+
+%\begin{frame}{Modifying Amp\`{e}re's Law}
+This might give a better view of what the ``soap bubble'' looks like
+%\begin{center}
+%    \pic{.5}{bubble}
+%  \end{center}
+here is no current through the surface $A_2$ (same as surface \num{3} in the
+last slide), but there is definitely a changing \emph{electric flux}
+%
+%
+%
+%
+\section{Maxwell's Modification to Amp\`{e}re's Law}
+In 1860, James Clerk Maxwell proposed a modification to Amp\`{e}re's Law to
+make it work with unsteady current as well
+%
+%  \eq{-.1in}{
+%    \boxed{
+%      \oint\bm B\cdot\dl\bm\ell=
+%      \mu_0\left( I + \varepsilon_0 \diff{\Phi_q}t \right)
+%    }
+%  }
+
+
+Maxwell called the correction term $\displaystyle\varepsilon_0\diff{\Phi_q}t$
+\textbf{displacement current}. The word ``displacement'' has historical roots,
+but no physical meaning. However, ``current'' means that the effect of changing
+the electric flux is indistinguishable from real currents in producing magnetic
+field.
+
+\section{Maxwell's Equations}
+\begin{itemize}
+\item Maxwell recognized the relationship between electricity and magnetism in
+  \textbf{Gauss's law}, \textbf{Faraday's law} and \textbf{Amp\`{e}re's law}
+\item Combined them into a unified set of equations, now known as
+  \textbf{Maxwell's equations} for electrodynamics
+\end{itemize}
+Maxwell's equations can be expressed in its integral form, which is how we have
+studied the equations in the first place:
+\begin{align*}
+  \oint\bm E\cdot\dl{\bm A} &=\frac q{\varepsilon_0} \\
+  \oint\bm B\cdot\dl{\bm A} &= 0 \\
+  \oint\bm E\cdot\dl{\bm\ell} &=-\diff{\Phi_\text{mag}}t \\
+  \oint\bm B\cdot\dl{\bm\ell} &=\mu_0I+\mu_0\varepsilon_0\diff{\Phi_\text{elec}}t
+\end{align*}
+In a vacuum, we can remove all references to matter in the equation, and
+Maxwell's equations simplifies to:
+\begin{align*}
+  %\oint\bm E\cdot\dl{\bm A} &= 0 \\
+  %\oint\bm B\cdot\dl{\bm A} &= 0 \\
+  \oint\bm E\cdot\dl{\bm\ell} &=-\diff{\Phi_\text{mag}}t \\
+  \oint\bm B\cdot\dl{\bm\ell} &=\mu_0\varepsilon_0\diff{\Phi_\text{elec}}t
+\end{align*}
+\begin{itemize}
+\item The equations show ``symmetry''
+\item Magnetic and electric fields are on equal footing
+\item In a vacuum where charges are currents are absent, the only source of
+  either field is a change in the other field
+\end{itemize}
+
+\section{Maxwell's Equations in Differential Form}
+Maxwell's equations are usually expressed in \emph{differential} form, which is
+obtained using vector calculus:
+\begin{align*}
+  %\nabla\cdot\bm E &= 0\\
+  %\nabla\cdot\bm B &= 0\\
+  \nabla\times\bm E &=-\diffp{\bm B}t \\
+  \nabla\times\bm B &=\mu_0\varepsilon_0\diffp{\bm E}t
+\end{align*}
+The differential form shows how the \emph{time derivatives} of $\bm E$ and
+$\bm B$ are related to the \emph{spatial derivatives} of the other field. The
+last two equations (Faraday's and Amp\`{e}re's laws) together represent two set
+of second order partial differential equations (one for each field), the
+solution of which represents a travelling wave.
+
+Maxwell's equations show that an ``electromagnetic wave'' must exist. In a
+simple case where electric and magnetic fields only vary in $x$ and time $t$
+only, i.e.\ $E=E(x,t)$ and $B=B(x,t)$, Faraday's and Amp\`{e}re's laws reduce
+to:
+\begin{equation*}
+  \diffp Ex=-\diffp Bt \quad\quad
+  \diffp Bx=-\mu_0\varepsilon_0\diffp Et
+\end{equation*}
+(A negative sign appears on the right-hand side because we have ignored some
+of the vector operations.) Taking the spatial derivative of $E$ with respect
+to $x$ on both side of Faraday's law, and switch the order of
+differentiation, we get:
+\begin{equation*}
+  \diffp*{\left(\diffp Ex\right)}x =-\diffp*{\left(\diffp Bt\right)}x
+  \quad\rightarrow\quad
+  \diffp[2]Ex = -\diffp*{\left(\diffp Bx\right)}t
+\end{equation*}
+But we already have an expression for $\diffp Bx$ from Amp\`{e}re's law:
+\begin{equation*}
+  \diffp[2] Ex = \diffp*{\left(\diffp Bx \right)}t
+  =-\diffp*{\left(-\mu_0\varepsilon_0\diffp Et\right)}t
+\end{equation*}
+Rearranging the terms on the right hand side, we get
+\begin{equation*}
+  \diffp[2] Ex = \mu_0\varepsilon_0\diffp[2] Et
+\end{equation*}
+This is the standard form of the \textbf{wave equation} (a second-order partial
+differential equation):
+\begin{equation*}
+  \diffp[2]{\Psi}x = \frac1{v^2}\diffp[2]{\Psi}t
+\end{equation*}
+That the equation is ``second-order'' means that the equation deals with second
+derivatives, in this case, in $x$ and in $t$. ``Partial'' means the equation
+involves partial derivatives (i.e.\ when a function has more than one
+variables, and you only differentiate against one variable).
+
+We can also repeat the exercise by first differentiating Amp\`{e}re's law to
+get
+\begin{equation*}
+  \diffp[2] Bx = \mu_0\varepsilon_0\diffp[2] Bt
+\end{equation*}
+The wave equation shows that disturbances in electric and magnetic fields
+propagate as an electromagnetic wave (``EM wave'') with a universal speed
+generally referred to as the \textbf{speed of light}:
+\begin{equation*}
+  v=c_0=\frac1{\sqrt{\mu_0\varepsilon_0}}=\SI{299792458}{\metre\per\second}
+\end{equation*}
+The simplified 1D example cannot (because we have ignored the cross-product)
+that $\bm E$ and $\bm B$ are actually perpendicular to each other
+%
+%
+%
+%
+\section{The Spark-Gap Experiment}
+To prove the existence of the EM wave, and to validate Faraday's law, a young
+German physicist Heinrich Hertz devised a ``spark-gap experiment'', which
+consisted of a \textbf{spark-gap generator} and a \textbf{receiver ring}:
+%  \begin{center}
+%    \begin{tikzpicture}[scale=.8]
+%      \node at (0,0) {\pic{.57}{Hertz_exp_2}};
+%      \uncover<2>{
+%        \fill[red,opacity=.2] (-3.8,-1.6) rectangle (-.7,1.8)
+%        node[midway,above=52,red,opacity=1]{spark-gap generator};
+%      }
+%      \uncover<3>{
+%        \fill[cyan,opacity=.2] (-.6,-1.7) rectangle (.5,1.7)
+%        node[midway,below=52,cyan,opacity=1]{dipole antenna};
+%      }
+%    \end{tikzpicture}
+%  \end{center}
+%  \begin{itemize}
+%  \item\vspace{-.07in}The spark-gap generator used a capacitor and an induction
+%    coil to convert the DC voltage from the batteries into an AC voltage
+%  \item The induction coil is connected to a secondary coil (acts as a
+%    transformer), which is then connected to another set of capacitors as an
+%    antenna to amplify the signal
+%  %\item\vspace{-.1in}Also showed that light has the same wavelengths as
+%  %  predicted by Maxwell's equations
+%  %\item Discovered \textbf{photoelectric effect} that was caused by ultraviolet
+%  %  radiation
+%  %\item Physicist who repeated his experiments did not have an explanation
+%  \end{itemize}
+%
+%
+%
+%
+%\begin{frame}{The Spark-Gap Experiment}
+The electrons in the antenna would vibrate, generating an (standing)
+electromagnetic wave. The oscillation of the electric field is on the plane
+of this page, and the magnetic field oscillates in and out of the page.
+%  \begin{center}
+%    \begin{tikzpicture}[thick,scale=.35]
+%      \foreach \y in {0,6} \draw (0,\y) rectangle +(1.5,2);
+%      \draw (.75,2) to[short,-o] (.75,3.8);
+%      \draw (.75,6) to[short,-o] (.75,4.2);
+%      \foreach \y in {3,5} \draw (-2,\y) to[short,-*] (.75,\y);
+%      \node[left] at (-1,4){spark-gap generator};
+%
+%      \draw[very thick,red,<->] (.75,2.2)--(.75,5.8);
+%      
+%      \draw (2,4)--+(7.5,0);
+%      \draw[functions,domain=2:9.5,samples=100,smooth]
+%      plot(\x,{1.5*sin(150*\x)+4});
+%      \draw[vectors,red] (5,6)--+(2,0) node[right]{wave travel};
+%
+%      \draw (15,5.75) arc (95:445:1.75);
+%      \node at (15.1,4) {receiver};
+%      \draw[fill=black!2] (15,5.75) circle (.1);
+%      \draw[fill=black!2] (15.3,5.75) circle (.1);
+%    \end{tikzpicture}
+%  \end{center}
+If the receiver lies along the plane of the electric field oscillations
+\begin{itemize}
+\item there is a change in magnetic flux through the receiver as the
+  wave passes through
+\item There is an induced \emph{emf} in the coil
+\end{itemize}
+Conversely, if the plane of the coil is facing the incoming EM wave, then
+there is no magnetic flux in the first place, and no \emph{emf} is induced.
+
+
+
+
+%\begin{center}
+%  \begin{tikzpicture}
+%    \node at (0,0) {\pic{.65}{Hertz_exp_2}};
+%    \fill[red,opacity=.1] (-3.8,-1.6) rectangle (-.7,1.8)
+%    node[midway,above=65,red,opacity=1]{spark-gap generator};
+%  \end{tikzpicture}
+%\end{center}
+By altering the inductance (of the induction coil) and capacitance (in the
+capacitor), Hertz can generate AC voltages at \emph{any} frequency. He was
+able to confirm the EM wave prediction in Maxwell's equations.
+
+
+
+\section{Wave Polarization}
+A EM wave is considered to be \textbf{polarized} if both $\bm E$ (and
+therefore) $\bm B$ of the wave are confined to a single plane. The direction of
+the polarization is the direction of $\bm E$.
+%  \begin{center}
+%    \pic{.4}{em-20field}
+%  \end{center}
+%
+%
+%
+%
+%\begin{frame}{``Failure'' of Maxwell's Equation}
+%  A peculiar feature of Maxwell's equation:
+%  \begin{itemize}
+%  \item When applying \emph{Galilean transformation} (our classical equation for
+%    \emph{relative motion}) to Maxwell's equations, they seem to ``fail''
+%  \item Gauss's law for magnetism break down: magnetic field lines appear to
+%    have beginnings/ends
+%  \item So does that mean that in \emph{some} inertial frames of reference,
+%    Maxwell's equations are valid, but in others, they are not?
+%  \item Physicists theorized that, perhaps, there is/are actually
+%    \emph{preferred} inertial frame(s) of references
+%  \item This violate the long-standing \emph{principle of relativity}, which
+%    says that \emph{the laws of physics are equal in all inertial frames of
+%    reference}
+%  \end{itemize}
+%
+%
+%
+%
+%\begin{frame}{Making The Equations Work Again}
+%  Maxwell's equations didn't ``fail''; it was our understanding of space and
+%  time that needed to change
+%  \begin{itemize}
+%  \item Albert Einstein believed in the principle of relativity, and rejected
+%    the concept of a preferred frame of reference
+%  \item In Maxwell's equations, the speed of an electromagnetic wave (speed of
+%    light) is independent of the frame of reference
+%  \item In order to make the equations to work again, Einstein revisited the
+%    most basic concepts involved in our understanding of physics: space and
+%    time
+%  \end{itemize}
+%
+%
+%
+%
+%\begin{frame}{Einstein and Special Relativity}
+%  Einstein's Postulates of Special Relativity:
+%  \begin{enumerate}
+%  \item\textbf{Principle of relativity:} All laws of physics must apply equally
+%    in all inertial frames of reference.
+%  \item\textbf{Principle of invariant speed of light:} As measured in any
+%    inertial frame of reference, light always propagated in a vacuum with a
+%    definite velocity $c_0$ that is independent of the state of motion of the
+%    emitting body.
+%  \end{enumerate}
+%  Published in 1905 in the article \emph{On the Electrodynamics of Moving
+%    Bodies} when Einstein was 26 years old working as a patent clerk in
+%  Switzerland
+%

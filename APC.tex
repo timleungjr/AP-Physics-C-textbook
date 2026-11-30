@@ -35,9 +35,15 @@
 
 \documentclass[
 	11pt, % Default font size, select one of 10pt, 11pt or 12pt
-	%fleqn, % Left align equations
-	%letterpaper, % Paper size, use either 'a4paper' for A4 size or 'letterpaper' for US letter size
-        %oneside, % Uncomment for oneside mode, this doesn't start new chapters and parts on odd pages (adding an empty page if required), this mode is more suitable if the book is to be read on a screen instead of printed
+	%fleqn,
+        % Left align equations
+	%letterpaper,
+        % Paper size, use either 'a4paper' for A4 size or 'letterpaper' for US
+        % letter size
+        oneside,
+        % Uncomment for oneside mode, this doesn't start new chapters and parts
+        % on odd pages (adding an empty page if required), this mode is more
+        % suitable if the book is to be read on a screen instead of printed
 ]{LegrandOrangeBook}
 \usepackage{enumitem}
 \usepackage{siunitx}
@@ -262,7 +268,10 @@ language governing permissions and limitations under the License.\\
 
 \part{Periodic Motion}
 
+\chapterimage{roller-coaster}
 \input{circularMotion/PhysAPC-06-circMotion}
+
+\chapterimage{orange1.jpg}
 \input{rotationalMotion/rotationalMotion}
 
 \chapterimage{harmonicMotion/buying-compression-springs1765131102}
@@ -277,23 +286,26 @@ language governing permissions and limitations under the License.\\
 
 
 
- \part{Electrostatics}
+\part{Electrostatics}
  
- \input{electrostatics/PhysAPC-14-Electrostatics}
- \input{electrostatics2/PhysAPC-15-gaussLaw}
- \input{capacitors-calculus/PhysAPC-16-Capacitors}
+\input{electrostatics/PhysAPC-14-Electrostatics}
+\input{electrostatics2/PhysAPC-15-gaussLaw}
+\input{capacitors-calculus/PhysAPC-16-Capacitors}
  
- \part{Magnetism}
+\part{Magnetism}
    
- \input{magnetism/PhysAPC-17-magnetism1}
- \input{magnetism2/PhysAPC-18-faradaysLaw}
- %\input{../magnetism3/PhysAPC-19-faradaysLawAsymmetry}
+\input{magnetism/PhysAPC-17-magnetism1}
+\input{magnetism2/PhysAPC-18-faradaysLaw}
+\input{magnetism3/PhysAPC-19-faradaysLawAsymmetry}
  
- \part{Circuit Analysis}
- \input{circuits1-calculus/PhysAPC-20-Circuits}
- \input{circuits2-calculus/PhysAPC-21-circuitAnalysis2}
+\part{Circuit Analysis}
+\input{circuits1-calculus/PhysAPC-20-Circuits}
+\input{circuits2-calculus/PhysAPC-21-circuitAnalysis2}
  
-
+ 
+\part{Other Topics in Electromagnetism}
+\input{hall-effect/PhysAPC-EM-C14a-hallEffect}
+\input{maxwellsEquations/PhysAPC-EM-C14b-maxwellEqs}
 
 
 
@@ -659,9 +671,12 @@ language governing permissions and limitations under the License.\\
 
 
 %\chapterimage{} % Chapter heading image
-%\chapterspaceabove{2.5cm} % Whitespace from the top of the page to the chapter title on chapter pages
-%\chapterspacebelow{2cm} % Amount of vertical whitespace from the top margin to the start of the text on chapter pages
-%
+%\chapterspaceabove{2.5cm}
+% Whitespace from the top of the page to the chapter title on chapter pages
+%\chapterspacebelow{2cm}
+% Amount of vertical whitespace from the top margin to the start of the text
+% on chapter pages
+
 \chapterimage{orange2} % Chapter heading image
 
 \begin{appendices}
@@ -673,6 +688,7 @@ language governing permissions and limitations under the License.\\
   %------------------------------------------------
 
   \input{harmonicMotion/harmonicMotion-appendix}
+  \input{special-relativity/Phys12-C14-relativity-longversion}
 
   %------------------------------------------------
 

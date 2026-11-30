@@ -21,14 +21,14 @@ flux $\Phi_m$ through the circuit loop is:
 \begin{equation}
   \Phi_m=B{\color{magenta}A}=B{\color{magenta}\ell x}
 \end{equation}
-The induced emf inside the curcuit is:
+The induced emf inside the circuit is:
 \begin{equation}
   |\mathcal E|
   =\left|\frac{\Delta\Phi_m}{\Delta t}\right|
   =\frac{B\ell{\color{violet}\Delta x}}{\color{violet}\Delta t}
   =B\ell{\color{violet}v}
 \end{equation}
-The induced current through the circuit can easily be caclulated using
+The induced current through the circuit can easily be calculated using
 Ohm's law:
 \begin{equation}
   I=\frac{\mathcal E}R=\frac{B\ell v}R
@@ -36,9 +36,6 @@ Ohm's law:
   
 
 
-
-
-\section{Induced Current from Motional EMF}
 Induced current $I$ runs counter-clockwise, because (by Lenz's law) it must
 produce a magnetic field that \emph{oppose the increase in magnetic flux}.
 
@@ -66,9 +63,6 @@ The power dissipated by the (ohmic) resistor is:
 \textbf{But where did the energy come from?}
 
 
-
-
-\section{Magnetic Force on Induced Current}
 
 \begin{figure}[ht]
   \centering
@@ -134,19 +128,15 @@ conservation of energy.
 
 
 
-\section{Assymmetry in Faraday's Law}
+\section{Asymmetry in Faraday's Law}
+As we have seen in the examples in Faraday's law, there are some perculiar
+behaviours. [need revision]
 
-\section{A Coil Moving Through a Magnetic Field}
-A loop of wire moves through a magnetic field $\bm B$ into the page with
-velocity $\bm v$. From Faraday's law, when the wire moves \emph{into} the
-magnetic field, and when it moves \emph{out} of the field, magnetic flux
-$\Phi_m$ changes, creating an electromotive force $\mathcal E$:
-\begin{equation}
-  \boxed{ \mathcal E=-\diff{\Phi_m}t }
-\end{equation}
+Let's consider when loop of wire moves through a magnetic field $\bm B$ into
+the page with velocity $\bm v$, as shown in Fig.~\ref{fig:loop-moving}
 \begin{figure}[ht]
   \centering
-  \begin{tikzpicture}[scale=.6]
+  \begin{tikzpicture}[scale=.7]
     \draw[cyan] (-.3,-.3) rectangle (8.3,5.3) node[right]{$\bm B_\text{in}$};
     \foreach \x in {0,1,...,8}{
       \foreach \y in {0,1,...,5} \node[cyan] at (\x,\y) {$\bm\times$};
@@ -156,63 +146,69 @@ $\Phi_m$ changes, creating an electromotive force $\mathcal E$:
     \draw[very thick] (-1.5,1.5) rectangle (1,3.5);
     \draw[vector] (1,2.5)--(2.2,2.5) node[above]{$\bm v$};
     \node[below] at (-.3,1.5) {$\Phi_m$ increases};
-    
+    \draw[vector,blue] (-1.2,2) ..controls (1.5,1) and (1.5,4).. (-1.2,3)
+    node[below]{$I$};
+        
     \fill[gray,opacity=.1] (3,1.5) rectangle (5.5,3.5);
     \draw[very thick] (3,1.5) rectangle (5.5,3.5);
     \draw[vector] (5.5,2.5)--(6.7,2.5) node[above]{$\bm v$};
     \node[below] at (4.25,1.5) {$\Phi_m$ constant};
-
+    \node[blue] at (4.25,2.5) {No current};
+    
     \fill[gray,opacity=.1] (7.5,1.5) rectangle (8.3,3.5);
     \draw[very thick] (7.5,1.5) rectangle (10,3.5);
     \draw[vector] (10,2.5)--(11.2,2.5) node[above]{$\bm v$};
     \node[below] at (8.75,1.5) {$\Phi_m$ decreases};
-  \end{tikzpicture}
-\end{figure}
-
-
-
-
-For an observer in the same frame of reference as the magnetic field, the
-reason is obvious. The charges\footnote{presumably positive, but it doesn't
-really matter} inside the wire experience a \emph{magnetic force} as they
-move through the magnetic field, creating an \emph{emf}, and an electric
-current. This is called \textbf{motional EMF}.
-\begin{center}
-  \begin{tikzpicture}[scale=.65]
-    \draw[cyan] (-.3,-.3) rectangle (8.3,5.3) node[right]{$\bm B_\text{in}$};
-    \foreach \x in {0,1,...,8}{
-      \foreach \y in {0,1,...,5} \node[cyan] at (\x,\y) {$\bm\times$};
-    }
-    
-    \fill[gray,opacity=.5] (-.3,1.5) rectangle (1,3.5);
-    \draw[very thick] (-1.5,1.5) rectangle (1,3.5);
-    \draw[vector] (1,2.5)--(2.2,2.5) node[above]{$\bm v$};
-    \draw[vector,blue] (-1.2,2) ..controls (1.5,1) and (1.5,4).. (-1.2,3)
-    node[below]{$I$};
-
-    \fill[gray,opacity=.5] (3,1.5) rectangle (5.5,3.5);
-    \draw[very thick] (3,1.5) rectangle (5.5,3.5);
-    \draw[vector] (5.5,2.5)--(6.7,2.5) node[above]{$\bm v$};
-    \node[below] at (4.25,1.5) {No current};
-
-    \fill[gray,opacity=.5] (7.5,1.5) rectangle (8.3,3.5);
-    \draw[very thick] (7.5,1.5) rectangle (10,3.5);
-    \draw[vector] (10,2.5)--(11.2,2.5) node[above]{$\bm v$};
     \draw[vector,blue] (9.7,2) ..controls(7,1) and (7,4).. (9.7,3)
     node[below]{$I$};
-    \end{tikzpicture}
-  \end{center}
+  \end{tikzpicture}
+  \caption{A loop of wire moving through a magnetic field}
+  \label{fig:loop-moving}
+\end{figure}
+From Faraday's law, when the wire moves \emph{into} the magnetic field, and
+when it moves \emph{out} of the field, magnetic flux $\Phi_\text{mag}$ changes,
+creating an electromotive force $\mathcal E$ in the wire that can drive an
+electrical current:
+\begin{equation*}
+  \mathcal E=-\diff{\Phi_\text{mag}}t
+\end{equation*}
+When the loop is entering the magnetic fied, the current is in the counter
+clockwise direction; when the loop is leaving the magnetic field, the current
+is in the clockwise direction.
 
+For an observer in the same frame of reference as the magnetic field (i.e.\
+``from the point of view of the magnetic field''), the reason is obvious. The
+charges (presumably positive, but it does not really matter) inside the wire
+experience a \emph{magnetic force} as they move through the magnetic field,
+thus creating an \emph{emf} that drives an electrical current in the wire. This
+is the motional emf problem that we have studied earlier.
+%\begin{center}
+%  \begin{tikzpicture}[scale=.65]
+%    \draw[cyan] (-.3,-.3) rectangle (8.3,5.3) node[right]{$\bm B_\text{in}$};
+%    \foreach \x in {0,1,...,8}{
+%      \foreach \y in {0,1,...,5} \node[cyan] at (\x,\y) {$\bm\times$};
+%    }
+%    
+%    \fill[gray,opacity=.5] (-.3,1.5) rectangle (1,3.5);
+%    \draw[very thick] (-1.5,1.5) rectangle (1,3.5);
+%    \draw[vector] (1,2.5)--(2.2,2.5) node[above]{$\bm v$};
+%    
+%    \fill[gray,opacity=.5] (3,1.5) rectangle (5.5,3.5);
+%    \draw[very thick] (3,1.5) rectangle (5.5,3.5);
+%    \draw[vector] (5.5,2.5)--(6.7,2.5) node[above]{$\bm v$};
+%    
+%    \fill[gray,opacity=.5] (7.5,1.5) rectangle (8.3,3.5);
+%    \draw[very thick] (7.5,1.5) rectangle (10,3.5);
+%    \draw[vector] (10,2.5)--(11.2,2.5) node[above]{$\bm v$};
+%  \end{tikzpicture}
+%\end{center}
 
-
-
-
-\section{Magnetic Field Moving Past a Coil of Wire}
-For an observer in the same frame of reference as the wire, the reason is
-also obvious. As the magnetic field moves, the magnetic flux changes, and an
-\emph{electric field} is created in the wire. A current is created because
-the charges inside the wire experience an \emph{electric force}.
-\begin{center}
+For an observer in the same frame of reference as the wire, the reason is also
+obvious. In this frame of reference (i.e.\ ``from the point of view of the
+loop''), the loop is stationary, while the magnetic field moves through the
+loop with velocity $\bm v$, as shown in Fig.~\ref{fig:field-moving}.
+\begin{figure}[ht]
+  \centering
   \begin{tikzpicture}[scale=.7]
     \draw[cyan] (-.3,-.3) rectangle (8.3,5.3) node[right]{$\bm B_\text{in}$};
     \draw[vector,cyan] (-.3,4)--(-1.5,4) node[left]{$\bm v$};
@@ -225,13 +221,20 @@ the charges inside the wire experience an \emph{electric force}.
     \draw[vector,blue] (-1.2,2) ..controls (1.5,1) and (1.5,4).. (-1.2,3)
     node[below]{$I$};
   \end{tikzpicture}
-\end{center}
+  \caption{A magnetic field moving through a loop of wire}
+  \label{fig:field-moving}
+\end{figure}
+Now, as the magnetic field moves, the magnetic flux changes, and an
+\emph{electric field} is created in the wire. A current is created because
+the charges inside the wire now experience an \emph{electric force}.
 
+Both observers obtain the same result (same motional $\mathcal E$ and same
+current $I$ in the wire), however they cannot agree on the \emph{reason}. In one
+frame of reference, the \emph{emf} is due to a magnetic force on the charges; in
+another, it is due to an electric force.
 
-
-\section{Assymmetry in Faraday's Law}
-Both observers obtain the same result (same $\mathcal E$ and same current $I$
-in the wire), however they cannot agree on the \emph{reason}. The bottom line:
+The
+bottom line:
 \begin{itemize}
 \item Faraday's law is the same in both frames of reference (principle of
   relativity)
@@ -240,3 +243,28 @@ in the wire), however they cannot agree on the \emph{reason}. The bottom line:
 \item This ``asymmetry'' in Faraday's law led to the discovery of the theory
   of special relativity
 \end{itemize}
+
+In fact, resolving this asymmetry in Faraday's law is at the heart of the theory
+of special relativity. In the first paragraph of Albert Einstein's 1905 paper
+\emph{On the electrodynamics of moving bodies}\footnote{\emph{Zur
+Elektrodynamik bewegter K\"{o}rper}, Annalen der Physik, 17(10):891--921, 30
+June, 1905}, his first paper on special relativity, he directly addresses this
+problem:
+\begin{center}
+  \begin{minipage}{.9\textwidth}
+    It is known that Maxwell's electrodynamics---as usually understood at the
+    present time---when applied to moving bodies, leads to asymmetries which
+    do not appear to be inherent in the phenomena\ldots if the magnet is in
+    motion and the conductor at rest, there arises in the neighbourhood of the
+    magnet and electric field with a certain finite energy, producing current
+    at the places where parts of the conductor are situated. But if the magnet
+    is stationary and and the conductor in motion, no electric field arises in
+    the neighbourhood of the magnet. In the conductor, however, we find an
+    electromotive force, to which itself there is no corresponding energy\ldots
+  \end{minipage}
+\end{center}
+Only in subsequent sections in the paper where Einstein derive the equations for
+the kinematics of special relativity, for time dilation, and length contraction
+mention the other aspects in special relativity that we usually teach the
+topic on.%that we can come back to the original
+%problem of Da

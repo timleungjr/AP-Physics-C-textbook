@@ -1,16 +1,15 @@
 \chapter{Work and Energy}
 \label{chapter:energy}
 
-The topic of work and energy is, perhaps, the most important topic in
-fundamental physics. It is also a concept that is most
-misunderstood\footnote{And in the opinion of the author, often badly taught as
-a result.}, as especially in the area of conservation of energy, and so it is
-often presented in a way that is confusing to students at many levels. In this
-document, we aim to approach this topic from a logical perspective that
-combines knowledge in kinematics as well as dynamics.
-
-We start with some definition at are (unfortunately) not very useful:
-\begin{itemize}[itemsep=6pt]
+The topic of work and energy is, perhaps, the most important in fundamental
+physics. It is also a concept that is most misunderstood\footnote{And in the
+opinion of the author, often badly taught as a result.}, as especially in the
+area of conservation of energy, and so it is often presented in a way that is
+vague or confusing to students at many levels. In this document, we aim to
+approach this topic from a logical perspective that combines knowledge in
+kinematics as well as dynamics. We start with some definition at are
+(unfortunately) not very useful:
+\begin{itemize}%[itemsep=4pt]
 \item \textbf{Energy} is the ability to do work.
 \item \textbf{Work} is the mechanism in which energy is transformed.
 \end{itemize}
@@ -22,17 +21,18 @@ At a minimum, these definitions at least tell two things:
 \item Word definitions are not enough. We also need to have \emph{mathematical}
   definitions as well.
 \end{itemize}
-It is customary to start with the definition of mechanical work, and use it
-to define different forms of energies.
 
 
 
 
 \section{Mechanical Work}
 \label{sec:mechwork}
-An infinitesimal amount of \textbf{mechanical work} ($\dl W$) is done when a
-force $\bm F$ displaces an object by an infinitesimal amount ($\dl{\bm r}$). If
-the force moves an object along a path $\mathcal C$, the total work $W$ done
+It is customary to start with the definition of mechanical work, and use it to
+define different forms of energies. An infinitesimal amount of
+\textbf{mechanical work} ($\dl W$) is done when a force ($\bm F$) displaces an
+object by an infinitesimal amount ($\dl{\bm r}$).
+
+If the force moves an object along a path $\mathcal C$, the total work $W$ done
 by the force is defined by the integral:
 \begin{important-equation}
   W=\int_{\mathcal C}\dl W=\int_{\mathcal C}\bm F(\bm r)\cdot\dl{\bm r}
@@ -48,7 +48,7 @@ $\dl{\bm r}=\bm 0$), or if no force is applied during motion (i.e.\
 $\bm F=\bm 0$).
 
 For motion confined to one direction along a one-dimensional coordinate system,
-Eq.~\ref{work-definition} reduces to:
+En.~\ref{work-definition} reduces to:
 \begin{important-equation}
   W=\int_{x_0}^{x_1} F(x)\dl x
 \end{important-equation}
@@ -70,7 +70,7 @@ simplifies to just the dot product of two vectors\endnote{We must remember how
   \end{equation*}
 }:
 \begin{important-equation}
-  W = \bm F\cdot\Delta\bm r=F\Delta r\cos\theta
+  W= \bm F\cdot\Delta\bm r=F\Delta r\cos\theta
   \label{eq:no-integration}
 \end{important-equation}
 where $\theta$ is the angle between the force and displacement vectors. We can
@@ -130,9 +130,8 @@ problems, when calculating the work done by ``a force'', it could mean:
   each force. Calculating the work done by a specific force allows us to study
   the \emph{exact} mechanism in how energy is transformed.
   
-\item\textbf{Work done by the \emph{net} force}, in other words, the \emph{sum}
-  of all the work done by each force. This is also called the \textbf{net work}
-  $W_\text{net}$:
+\item\textbf{Work done by the \emph{net} force}. This is also the \emph{sum} of
+  all the work done by each force, called the \textbf{net work} $W_\text{net}$:
   \begin{equation*}
     W_\text{net}
     = \sum_i W_i
@@ -140,8 +139,6 @@ problems, when calculating the work done by ``a force'', it could mean:
   \end{equation*}
   The total work on an an object allows us to examine how the motion of an
   object changes.
-  %The net work allows us to study what is the overall conservation of energy
-  %to the entire object.
 \end{enumerate}
 
 \begin{example}
@@ -351,7 +348,7 @@ Unlike kinetic energy, forms of energy that can be stored are called
 \label{section:gravitationalPE}
 
 Consider an object that is free-falling under the gravitational force,
-through a displacement of $\Delta\bm r$, as shown in Figure~\ref{fig:falling1}.
+through a displacement of $\Delta\bm r$, as shown in Fig.~\ref{fig:falling1}.
 \begin{figure}[ht]
   \centering
   \begin{tikzpicture}[scale=.6]
@@ -371,7 +368,7 @@ through a displacement of $\Delta\bm r$, as shown in Figure~\ref{fig:falling1}.
   \label{fig:falling1}
 \end{figure}
 \begin{remark}
-  Figure~\ref{fig:falling1} shows an object that is falling downwards, however,
+  Fig.~\ref{fig:falling1} shows an object that is falling downwards, however,
   we a free-falling object can also be moving upwards or sideways, as long as
   gravitational force is the only force acting on it, i.e.\
   $\bm F_\text{grav}=\bm F_\text{net}$.
@@ -515,7 +512,7 @@ Chapter~\ref{chapter:gravity}.
 
 
 \subsubsection{Path Independence}
-As we can see in Figure~\ref{path-independence}, the work done by gravity is the
+As we can see in Fig.~\ref{path-independence}, the work done by gravity is the
 same in all cases because they all have the same $h_0$ and $h_1$. That is not
 to say that there are no other forces doing work on the object; we have merely
 isolated the work done by the gravitational force alone.
@@ -572,7 +569,7 @@ the force that a compressed/stretched spring exerts on the object connected to
 it. As we discussed in Chapter~\ref{chapter:dynamics}, an \emph{ideal} spring
 obeys \textbf{Hooke's law}, which states that the spring force is proportional
 to the amount of spring displacement $\bm x$, and acts in the opposition to the
-displacement vector, as shown in Figure~\ref{hooke1}.
+displacement vector, as shown in Fig.~\ref{hooke1}.
 \begin{equation*}
   \bm F_\text{elas}=-k\bm x
 \end{equation*}
@@ -613,7 +610,7 @@ material that it is made of.
 \end{figure}
 
 Following the analysis that we did for gravitational force, we set up a
-horizontal spring-mass system in Figure~\ref{fig:hspring-mass1}, where a mass
+horizontal spring-mass system in Fig.~\ref{fig:hspring-mass1}, where a mass
 connected to an ideal spring slides horizontally along a frictionless surface.
 We can clearly see that the net force on the mass must come entirely from the
 spring force, i.e. $\bm F_\text{net}=\bm F_\text{elas}$. Therefore the net work
@@ -879,7 +876,7 @@ We can illustrate the work done by a non-conservative force in general, by
 examining how work is done by static friction, using a standard multi-body
 problem studied in dynamics. Two blocks with masses $m_1$ and $m_2$, stacked
 vertically, move to the right without slipping by an external applied force
-$\bm F_\text{app}$ applied to $m_2$, as shown in Figure~\ref{stacked1}.
+$\bm F_\text{app}$ applied to $m_2$, as shown in Fig.~\ref{stacked1}.
 \begin{figure}[ht]
   \centering
   \begin{tikzpicture}
@@ -903,7 +900,7 @@ $\bm F_\text{max}$ associated with maximum acceleration. But here, our focus is
 to find the work done by the forces between the blocks as the blocks
 accelerate.
 
-The free-body diagrams of the blocks are shown in Figure~\ref{stacked-fbd}.
+The free-body diagrams of the blocks are shown in Fig.~\ref{stacked-fbd}.
 (The forces highlighted in the same colour are action-reaction pairs.)
 \begin{figure}[ht]
   \centering
@@ -981,7 +978,7 @@ friction transfers kinetic energy from one block to another.
 Now, if the applied force $\bm F_\text{app}$ is large enough to overcome static
 friction, then it will cause the $m_1$ to slide off $m_2$. We can use this
 example to learn about the work done by kinetic friction. For this case, the
-free-body diagrams in Figure~\ref{stacked-fbd} are still valid, but
+free-body diagrams in Fig.~\ref{stacked-fbd} are still valid, but
 $\bm F_\text{fric}$ now represents \emph{kinetic} friction instead of static
 friction. As $\bm F_\text{fric}$ accelerates $m_1$ to the right, the gain in
 kinetic energy as it moves from $x_0\to x_1$ is
@@ -1018,7 +1015,7 @@ of energy.
 %called the thermal energy.
 Let's consider a container of gas of mass $M$ that oscillates vertically from
 the ceiling by a massless spring with stiffness $k$. The container moves at
-speed $v$ at a height $h$ above Earth, as shown in Figure~\ref{fig:gas}.
+speed $v$ at a height $h$ above Earth, as shown in Fig.~\ref{fig:gas}.
 \begin{figure}[ht]
   \centering
   \begin{tikzpicture}[scale=.7]
@@ -1283,7 +1280,7 @@ The first system that we study is the gravitational system.
 
 Assuming that there are no friction, drag (see Section~\ref{sec:drag}) or other
 damping forces, a free-falling object of mass $m$, shown in
-Figure~\ref{fig:earth}, forms an isolated system with Earth.
+Fig.~\ref{fig:earth}, forms an isolated system with Earth.
 \begin{figure}[ht]
   \centering
   \begin{tikzpicture}[scale=.5]
@@ -1461,7 +1458,7 @@ reference.
 
 \begin{example}[Energy conservation along an arbitrary ramp]
   A block slides down a arbitrarily shaped ramp with an initial speed $v$ from
-  a height $h$ above the ground, already shown in Figure~\ref{fig:ramp-system}.
+  a height $h$ above the ground, already shown in Fig.~\ref{fig:ramp-system}.
   If friction and drag can be ignored, with what speed $v'$ would it be when the
   block reaches the ground?
   %\begin{center}
@@ -1509,7 +1506,7 @@ reference.
 In a horizontal spring-mass system, a mass $m$ sits on a level horizontal
 surface. One end of a spring is attached to the mass, and the other to a fixed
 point, thus allowing it to vibrate in the horizontal direction, as shown in
-Figure~\ref{fig:hspring-mass}.
+Fig.~\ref{fig:hspring-mass}.
 \begin{figure}[ht]
   \centering
   \begin{tikzpicture}[scale=1.2]
@@ -1602,7 +1599,7 @@ state'' represent to points in time during the motion of the spring-mass system.
 
 \subsection{Vertical Spring-Mass System}
 In an ideal vertical spring-mass system, a mass is suspended vertically by a
-massless spring, as shown in Figure~\ref{fig:vspring-mass}. The mass is allowed
+massless spring, as shown in Fig.~\ref{fig:vspring-mass}. The mass is allowed
 to oscillate vertically. % with no friction, drag or other damping forces.
 \begin{figure}[ht]
   \centering
@@ -1680,7 +1677,7 @@ In practice, we would solve the following problem:
 
 In a simple pendulum, a mass is hung from a massless string from a fixed point,
 and is allowed to swing back and forth, as shown in
-Figure~\ref{fig:pendulum-system}.
+Fig.~\ref{fig:pendulum-system}.
 \begin{figure}[ht]
   \centering
   \begin{tikzpicture}[scale=.9]
@@ -1729,7 +1726,7 @@ In practice, we solve this problem:
 \end{align}
 %When a simple pendulum of length $\ell$ is deflected by an angle $\phi$, the
 %change in height is can be calculated using basic trigonometry, as shown in
-%Figure~\ref{fig:height-change}
+%Fig.~\ref{fig:height-change}
 %\begin{equation}
 %  h=\ell-\ell\cos\phi=\ell(1-\cos\phi)
 %\end{equation}
@@ -1764,7 +1761,7 @@ In practice, we solve this problem:
 Energy is \emph{always} conserved as long as the system is defined properly.
 But doing that is not always simple, or even possible. Consider a system that
 consists of a mass, a spring, Earth and all the air molecules inside a
-perfectly insulated box, as shown in Figure~\ref{fig:isolated-with-thermal}.
+perfectly insulated box, as shown in Fig.~\ref{fig:isolated-with-thermal}.
 \begin{figure}[ht]
   \centering
   \begin{tikzpicture}[scale=.8,thick]
